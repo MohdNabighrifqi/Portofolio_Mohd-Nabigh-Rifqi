@@ -29,12 +29,12 @@ type Entry = {
     highlight?: boolean;
 };
 
-// Internship & project experience — mirrors "Pengalaman Magang & Project" in the CV (newest first).
+// Internship & project experience: mirrors "Pengalaman Magang & Project" in the CV (newest first).
 const experiences: Entry[] = [
     {
         period: '2026',
         role: 'System Analyst & Web Developer',
-        org: 'Thesis Project — SIMADANG, Dugong Conservation Information System',
+        org: 'Thesis Project: SIMADANG, Dugong Conservation Information System',
         place: 'Yogyakarta',
         kind: 'Thesis',
         project: 'simadang',
@@ -48,7 +48,7 @@ const experiences: Entry[] = [
     {
         period: '2025 – 2026',
         role: 'Web Developer',
-        org: 'Capstone Project — LMS SMP Negeri 2 Merapi Barat',
+        org: 'Capstone Project: LMS SMP Negeri 2 Merapi Barat',
         place: 'Yogyakarta',
         kind: 'Capstone',
         project: 'lms',
@@ -73,7 +73,7 @@ const experiences: Entry[] = [
     },
 ];
 
-// Campus organizations — mirrors "Pengalaman Organisasi" in the CV (newest first).
+// Campus organizations: mirrors "Pengalaman Organisasi" in the CV (newest first).
 const organizations: Entry[] = [
     {
         period: '2024 – 2025',
@@ -111,7 +111,7 @@ const organizations: Entry[] = [
     {
         period: '2023',
         role: 'Head Coordinator, Event Division',
-        org: 'Mataf — IT Department Orientation, UMY',
+        org: 'Mataf (IT Department Orientation), UMY',
         place: 'Yogyakarta',
         kind: 'Committee',
         highlight: true,
@@ -171,7 +171,7 @@ const lmsTech = [
             <div class="reveal-up">
                 <h2 class="font-display text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-white">EXPERIENCE</h2>
                 <p class="text-on-surface-variant max-w-md font-light">
-                    Internships, projects, and campus organizations &mdash; from researching how users behave to engineering the systems they rely on.
+                    Internships, projects, and campus organizations. From researching how users behave to engineering the systems they rely on.
                 </p>
             </div>
 
@@ -210,7 +210,7 @@ const lmsTech = [
                                 <ul class="mt-6 space-y-3">
                                     {item.points.map((point) => (
                                         <li class="flex gap-3 text-on-surface-variant text-sm md:text-base font-light leading-relaxed">
-                                            <span class="mt-2.5 h-px w-3 shrink-0 bg-[#d2ff00]" aria-hidden="true"></span>
+                                            <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-[#d2ff00]" aria-hidden="true"></span>
                                             <span>{point}</span>
                                         </li>
                                     ))}
@@ -256,7 +256,7 @@ const lmsTech = [
                         <div class="p-10 flex flex-col flex-1">
                             <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">System Analyst &amp; Web Developer &bull; Thesis Project</span>
                             <h3 class="font-display text-3xl font-bold mb-4 text-white">SIMADANG</h3>
-                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6">Web-based information system supporting dugong conservation &mdash; sighting reports, GPS location tagging, distribution mapping, report verification, and centralized data management.</p>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6">Web-based information system supporting dugong conservation, with sighting reports, GPS location tagging, distribution mapping, report verification, and centralized data management.</p>
                             <div class="flex flex-wrap gap-2 mb-8">
                                 {simadangTech.map((t) => (
                                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[9px] tracking-widest uppercase text-white/70">
@@ -312,7 +312,7 @@ const lmsTech = [
                             <ul class="mt-6 space-y-3">
                                 {item.points.map((point) => (
                                     <li class="flex gap-3 text-on-surface-variant text-sm font-light leading-relaxed">
-                                        <span class="mt-2.5 h-px w-3 shrink-0 bg-white/40" aria-hidden="true"></span>
+                                        <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-white/40" aria-hidden="true"></span>
                                         <span>{point}</span>
                                     </li>
                                 ))}
@@ -330,7 +330,7 @@ const lmsTech = [
     <div class="modal-inner w-full max-w-4xl max-h-[85vh] overflow-y-auto glass-card rounded-2xl border-white/20 shadow-2xl scale-95 transition-transform duration-300" id="project-modal-inner">
         <div class="relative w-full aspect-video shrink-0">
             <div class="project-detail-image absolute inset-0 bg-[#141414] border-b border-white/5" data-project="simadang">
-                <img id="simadang-shot" src={simadangShots[0].img.src} alt={`SIMADANG — ${simadangShots[0].label}`} class="w-full h-full object-cover object-top" />
+                <img id="simadang-shot" src={simadangShots[0].img.src} alt={`SIMADANG: ${simadangShots[0].label}`} class="w-full h-full object-cover object-top" />
             </div>
             <div class="project-detail-image hidden absolute inset-0 bg-gradient-to-br from-white/[0.06] to-transparent flex items-center justify-center border-b border-white/5" data-project="lms">
                 <span class="material-symbols-outlined text-[160px] text-white/10">school</span>
@@ -347,7 +347,7 @@ const lmsTech = [
                 <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">System Analyst &amp; Web Developer &bull; Thesis Project</span>
                 <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-white uppercase mb-6">SIMADANG</h2>
                 <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl mb-8">
-                    Web-based information system supporting dugong conservation &mdash; sighting reports, GPS location tagging,
+                    Web-based information system supporting dugong conservation, with sighting reports, GPS location tagging,
                     distribution mapping, report verification, and centralized data management.
                 </p>
                 <div class="flex flex-wrap items-center gap-3 mb-12">
@@ -362,9 +362,9 @@ const lmsTech = [
                         <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
                             <li>PHP 8.2, Laravel 11 (11.51.0)</li>
                             <li>Database: MySQL / MariaDB</li>
-                            <li>barryvdh/laravel-dompdf &mdash; PDF report export</li>
-                            <li>phpoffice/phpspreadsheet &mdash; Excel export</li>
-                            <li>resend/resend-php &mdash; transactional email (production)</li>
+                            <li>barryvdh/laravel-dompdf: PDF report export</li>
+                            <li>phpoffice/phpspreadsheet: Excel export</li>
+                            <li>resend/resend-php: transactional email (production)</li>
                         </ul>
                     </div>
                     <div>
@@ -372,17 +372,17 @@ const lmsTech = [
                         <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
                             <li>Blade (server-rendered templates) + vanilla JavaScript</li>
                             <li>Hand-written CSS with custom properties (no Tailwind in production)</li>
-                            <li>Leaflet.js 1.9.4 &mdash; interactive dugong distribution map</li>
-                            <li>Chart.js 4.4.0 &mdash; trend &amp; statistics charts</li>
-                            <li>Font Awesome 6.5.0 &mdash; icons</li>
+                            <li>Leaflet.js 1.9.4: interactive dugong distribution map</li>
+                            <li>Chart.js 4.4.0: trend &amp; statistics charts</li>
+                            <li>Font Awesome 6.5.0: icons</li>
                         </ul>
                     </div>
                     <div>
                         <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Infrastructure &amp; Deployment</h4>
                         <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
                             <li>Docker (php:8.2-cli base image)</li>
-                            <li>Render &mdash; application hosting</li>
-                            <li>Clever Cloud &mdash; external MySQL for production</li>
+                            <li>Render: application hosting</li>
+                            <li>Clever Cloud: external MySQL for production</li>
                             <li>Git &amp; GitHub for version control</li>
                         </ul>
                     </div>
@@ -408,14 +408,14 @@ const lmsTech = [
                         <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Backend</h4>
                         <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
                             <li>PHP 8.3 + Laravel 12</li>
-                            <li>Inertia.js Laravel adapter &mdash; bridges Laravel and React without a separate REST API</li>
-                            <li>Laravel Breeze &mdash; authentication scaffolding</li>
-                            <li>Laravel Sanctum &mdash; API/token auth</li>
-                            <li>Ziggy &mdash; exposes Laravel routes to JS</li>
-                            <li>Maatwebsite/Excel &amp; PhpWord &mdash; Excel &amp; Word import/export</li>
-                            <li>Smalot/PdfParser &mdash; PDF parsing</li>
+                            <li>Inertia.js Laravel adapter: bridges Laravel and React without a separate REST API</li>
+                            <li>Laravel Breeze: authentication scaffolding</li>
+                            <li>Laravel Sanctum: API/token auth</li>
+                            <li>Ziggy: exposes Laravel routes to JS</li>
+                            <li>Maatwebsite/Excel &amp; PhpWord: Excel &amp; Word import/export</li>
+                            <li>Smalot/PdfParser: PDF parsing</li>
                             <li>MySQL database</li>
-                            <li>Groq API (Llama 3.1 8B, fallback Llama 3.3 70B) &mdash; AI/LLM integration</li>
+                            <li>Groq API (Llama 3.1 8B, fallback Llama 3.3 70B): AI/LLM integration</li>
                             <li>Pest PHP for testing</li>
                         </ul>
                     </div>
@@ -423,7 +423,7 @@ const lmsTech = [
                         <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Frontend</h4>
                         <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
                             <li>React 18 with TypeScript</li>
-                            <li>Inertia.js React adapter &mdash; SPA experience without a separate API</li>
+                            <li>Inertia.js React adapter: SPA experience without a separate API</li>
                             <li>Vite 7 build tool</li>
                             <li>Tailwind CSS 3 + shadcn/ui</li>
                             <li>Radix UI primitives &amp; Material UI</li>
@@ -535,7 +535,7 @@ const lmsTech = [
         btn.addEventListener('click', () => {
             if (!simadangShot || !btn.dataset.src) return;
             simadangShot.src = btn.dataset.src;
-            simadangShot.alt = `SIMADANG — ${btn.dataset.label}`;
+            simadangShot.alt = `SIMADANG: ${btn.dataset.label}`;
             shotButtons.forEach((b) => {
                 const active = b === btn;
                 b.classList.toggle('bg-white', active);

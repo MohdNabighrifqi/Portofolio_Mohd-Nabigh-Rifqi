@@ -51,7 +51,7 @@ const credlySkills = [
 
 const skillGroups = [
     { source: 'BNSP', title: 'Certified System Analyst', note: 'Unit kompetensi tersertifikasi', skills: bnspSkills, accent: true },
-    { source: 'Certiport', title: 'IT Specialist — Software Development', note: 'Sertifikasi Certiport · badge terverifikasi di Credly', skills: credlySkills, accent: false },
+    { source: 'Certiport', title: 'IT Specialist: Software Development', note: 'Sertifikasi Certiport · badge terverifikasi di Credly', skills: credlySkills, accent: false },
 ];
 
 // Scanned certificates carry paper grain that compresses poorly, so use a lower webp quality.
@@ -62,7 +62,7 @@ const certs: Cert[] = [
     {
         id: 'bnsp',
         title: 'Certified System Analyst',
-        cardTitle: 'BNSP — CSA',
+        cardTitle: 'BNSP CSA',
         subtitle: 'BNSP · Analis Sistem',
         issuer: 'BNSP · LSP Informatika',
         date: '17 Maret 2026',
@@ -82,7 +82,7 @@ const certs: Cert[] = [
     },
     {
         id: 'its',
-        title: 'IT Specialist — Software Development',
+        title: 'IT Specialist: Software Development',
         cardTitle: 'IT Specialist',
         subtitle: 'Certiport · Software Development',
         issuer: 'Certiport · Pearson',
@@ -100,7 +100,7 @@ const certs: Cert[] = [
     },
     {
         id: 'magang',
-        title: 'Internship — DDI UMY',
+        title: 'Internship at DDI UMY',
         cardTitle: 'Magang DDI UMY',
         subtitle: 'Usability Research',
         issuer: 'Direktorat Digital dan Informasi UMY',
@@ -274,7 +274,7 @@ const modalData = Object.fromEntries(
         const page = data.pages[index];
         if (!page || !modalImg || !modalImgLink) return;
         modalImg.src = page.src;
-        modalImg.alt = `${data.title} — ${page.label}`;
+        modalImg.alt = `${data.title}: ${page.label}`;
         modalImgLink.href = page.src;
         modalPages?.querySelectorAll('button').forEach((b, i) => {
             b.classList.toggle('bg-white', i === index);
