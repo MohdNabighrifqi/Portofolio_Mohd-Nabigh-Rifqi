@@ -11,6 +11,8 @@ type Cert = {
     id: string;
     title: L;
     cardTitle: L;
+    /** Short line for the card's narrow text panel; the modal uses `subtitle`. */
+    cardSubtitle: L;
     subtitle: L;
     issuer: L;
     date: L;
@@ -79,6 +81,7 @@ const certs: Cert[] = [
         id: 'bnsp',
         title: same('Certified System Analyst'),
         cardTitle: same('BNSP CSA'),
+        cardSubtitle: { en: 'System Analyst', id: 'Analis Sistem' },
         subtitle: { en: 'BNSP · System Analyst', id: 'BNSP · Analis Sistem' },
         issuer: same('BNSP · LSP Informatika'),
         date: { en: '17 March 2026', id: '17 Maret 2026' },
@@ -103,6 +106,7 @@ const certs: Cert[] = [
         id: 'its',
         title: same('IT Specialist: Software Development'),
         cardTitle: same('IT Specialist'),
+        cardSubtitle: same('Software Development'),
         subtitle: same('Certiport · Software Development'),
         issuer: same('Certiport · Pearson'),
         date: { en: '18 June 2026', id: '18 Juni 2026' },
@@ -123,7 +127,8 @@ const certs: Cert[] = [
     {
         id: 'magang',
         title: { en: 'Internship at DDI UMY', id: 'Magang di DDI UMY' },
-        cardTitle: { en: 'DDI UMY Internship', id: 'Magang DDI UMY' },
+        cardTitle: { en: 'DDI Internship', id: 'Magang DDI' },
+        cardSubtitle: { en: 'Usability Research', id: 'Riset Usability' },
         subtitle: { en: 'Usability Research', id: 'Riset Usability' },
         issuer: same('Direktorat Digital dan Informasi UMY'),
         date: { en: '13 Oct – 13 Dec 2025', id: '13 Okt – 13 Des 2025' },
@@ -178,9 +183,9 @@ const modalData = Object.fromEntries(
                     </div>
 
                     <!-- Text block (bottom-right notch) -->
-                    <div class="absolute bottom-0 right-0 w-[50%] h-[25%] bg-[#121212] z-20 flex flex-col justify-center pl-8 pr-4 md:pl-10 md:pr-6 transition-colors duration-500 group-hover:bg-[#1a1a1a]" style="clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);">
-                        <h3 class="font-display text-sm md:text-lg lg:text-xl font-bold text-white uppercase tracking-tight mb-0.5 truncate"><T l={cert.cardTitle} /></h3>
-                        <p class="font-label-caps text-[8px] md:text-[9px] tracking-widest text-[#d2ff00] uppercase mb-1.5 truncate"><T l={cert.subtitle} /></p>
+                    <div class="absolute bottom-0 right-0 w-[50%] h-[25%] bg-[#121212] z-20 flex flex-col justify-center pl-6 pr-3 sm:pl-8 sm:pr-4 md:pl-10 md:pr-6 transition-colors duration-500 group-hover:bg-[#1a1a1a]" style="clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);">
+                        <h3 class="font-display text-[13px] sm:text-sm md:text-lg lg:text-xl font-bold text-white uppercase tracking-tight mb-0.5 truncate"><T l={cert.cardTitle} /></h3>
+                        <p class="font-label-caps text-[8px] md:text-[9px] tracking-wider sm:tracking-widest text-[#d2ff00] uppercase mb-1.5 truncate"><T l={cert.cardSubtitle} /></p>
                         <div class="font-label-caps text-[9px] md:text-[10px] text-white/50 uppercase truncate"><T l={cert.date} /></div>
                     </div>
 
@@ -339,12 +344,12 @@ const modalData = Object.fromEntries(
             const rows = [{ label: { en: 'Issued by', id: 'Diterbitkan oleh' }, value: data.issuer }, ...data.meta];
             modalMeta.replaceChildren(...rows.map(({ label, value }) => {
                 const row = document.createElement('div');
-                row.className = 'flex justify-between items-baseline gap-6 border-t border-white/10 pt-3';
+                row.className = 'flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-6 border-t border-white/10 pt-3';
                 const dt = document.createElement('dt');
                 dt.className = 'font-label-caps text-[10px] text-white/40 uppercase shrink-0';
                 bi(dt, label);
                 const dd = document.createElement('dd');
-                dd.className = 'font-label-caps text-[11px] text-white text-right';
+                dd.className = 'font-label-caps text-[11px] text-white sm:text-right';
                 bi(dd, value);
                 row.append(dt, dd);
                 return row;
