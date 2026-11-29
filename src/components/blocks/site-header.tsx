@@ -4,10 +4,20 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 const menuItems = [
-    { name: 'Experience', href: '#the-drive' },
-    { name: 'About Me', href: '#about' },
-    { name: 'Certifications', href: '#certifications-section' },
+    { name: { en: 'Experience', id: 'Pengalaman' }, href: '#the-drive' },
+    { name: { en: 'About Me', id: 'Tentang Saya' }, href: '#about' },
+    { name: { en: 'Certifications', id: 'Sertifikasi' }, href: '#certifications-section' },
 ]
+
+// Bilingual label; CSS in Layout.astro hides the inactive language.
+function Bi({ en, id }: { en: string; id: string }) {
+    return (
+        <>
+            <span data-lang="en">{en}</span>
+            <span data-lang="id">{id}</span>
+        </>
+    )
+}
 
 type SiteHeaderProps = {
     logoSrc: string
@@ -64,7 +74,7 @@ export function SiteHeader({ logoSrc }: SiteHeaderProps) {
                                         <a
                                             href={item.href}
                                             className="font-label-caps text-[11px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition-opacity text-white block duration-150">
-                                            {item.name}
+                                            <Bi {...item.name} />
                                         </a>
                                     </li>
                                 ))}
@@ -77,7 +87,7 @@ export function SiteHeader({ logoSrc }: SiteHeaderProps) {
                                     {menuItems.map((item, index) => (
                                         <li key={index}>
                                             <a href={item.href} onClick={() => setMenuState(false)} className="text-white/60 hover:text-white block duration-150">
-                                                {item.name}
+                                                <Bi {...item.name} />
                                             </a>
                                         </li>
                                     ))}
@@ -86,13 +96,13 @@ export function SiteHeader({ logoSrc }: SiteHeaderProps) {
                             {/* The centered menu collides with this label below 2xl, so on desktop it only shows on very wide screens. */}
                             <div className={cn('flex items-center gap-3 lg:hidden', !isScrolled && '2xl:flex')}>
                                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shrink-0"></div>
-                                <span className="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/70 whitespace-nowrap">Status: Open to Opportunities</span>
+                                <span className="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/70 whitespace-nowrap"><Bi en="Status: Open to Opportunities" id="Status: Terbuka untuk Peluang" /></span>
                             </div>
                             <Button
                                 asChild
                                 size="sm"
                                 className="bg-white text-black hover:bg-white/90 rounded-full px-8 py-3 h-auto font-label-caps text-[11px] font-bold tracking-widest">
-                                <a href="#contact" onClick={() => setMenuState(false)}>CONTACT</a>
+                                <a href="#contact" onClick={() => setMenuState(false)}><Bi en="CONTACT" id="KONTAK" /></a>
                             </Button>
                         </div>
                     </div>

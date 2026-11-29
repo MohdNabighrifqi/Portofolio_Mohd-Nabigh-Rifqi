@@ -1,0 +1,37 @@
+---
+// Language switch pinned to the bottom-right corner of the viewport (position: fixed, so it stays put while scrolling).
+---
+<div
+    class="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[150] flex items-center gap-1 p-1 rounded-full border border-white/15 bg-background/80 backdrop-blur-lg shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)]"
+    role="group"
+    aria-label="Language / Bahasa"
+    id="lang-switch">
+    <button type="button" data-set-lang="en" class="lang-btn h-9 min-w-11 px-3 rounded-full font-label-caps text-[11px] font-bold tracking-widest transition-colors" aria-label="English">EN</button>
+    <button type="button" data-set-lang="id" class="lang-btn h-9 min-w-11 px-3 rounded-full font-label-caps text-[11px] font-bold tracking-widest transition-colors" aria-label="Bahasa Indonesia">ID</button>
+</div>
+
+<style>
+    .lang-btn { color: rgb(255 255 255 / 0.55); }
+    .lang-btn:hover { color: #fff; }
+    .lang-btn[aria-pressed='true'] { background: #fff; color: #0e0e0e; }
+</style>
+
+<script>
+    import { LANG_STORAGE_KEY, type Lang } from '../i18n';
+
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#lang-switch [data-set-lang]');
+
+    const sync = (lang: Lang) => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    };
+
+    const setLang = (lang: Lang) => {
+        document.documentElement.lang = lang;
+        try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch { /* storage unavailable */ }
+        sync(lang);
+        document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+    };
+
+    sync((document.documentElement.lang as Lang) || 'en');
+    buttons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang as Lang)));
+</script>

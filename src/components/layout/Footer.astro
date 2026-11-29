@@ -1,4 +1,5 @@
 ---
+import T from '../T.astro';
 ---
 <footer id="contact" class="bg-background py-32 px-margin-mobile md:px-margin-desktop">
     <div class="max-w-container-max mx-auto">
@@ -7,25 +8,25 @@
                 <p aria-hidden="true" class="font-display text-[15vw] lg:text-[10vw] font-black tracking-tighter leading-[0.8] mb-12 text-white">NABIGH.</p>
             </div>
             <div class="flex flex-col gap-12">
-                <div class="font-label-caps text-[10px] uppercase text-white/40 tracking-[0.3em]">Let&#39;s Connect</div>
+                <div class="font-label-caps text-[10px] uppercase text-white/40 tracking-[0.3em]"><T en="Let's Connect" id="Mari Terhubung" /></div>
                 <div class="grid grid-cols-2 gap-8">
                     <div>
-                        <div class="font-label-caps text-[10px] uppercase text-white/30 mb-4 tracking-widest">SOCIALLY</div>
+                        <div class="font-label-caps text-[10px] uppercase text-white/30 mb-4 tracking-widest"><T en="SOCIALLY" id="SOSIAL" /></div>
                         <nav class="flex flex-col gap-2">
                             <a class="text-sm font-medium hover:opacity-50 transition-opacity text-white" href="https://www.linkedin.com/in/mohd-nabigh-rifqi-6b0453216" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                             <a class="text-sm font-medium hover:opacity-50 transition-opacity text-white" href="https://github.com/NabighRfq" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </nav>
                     </div>
                     <div>
-                        <div class="font-label-caps text-[10px] uppercase text-white/30 mb-4 tracking-widest">DIRECT</div>
+                        <div class="font-label-caps text-[10px] uppercase text-white/30 mb-4 tracking-widest"><T en="DIRECT" id="LANGSUNG" /></div>
                         <nav class="flex flex-col gap-2">
                             <a class="text-sm font-medium hover:opacity-50 transition-opacity text-white" href="mailto:rifqinabigh@gmail.com">Email</a>
-                            <a class="text-sm font-medium hover:opacity-50 transition-opacity text-white" href="/CV-Mohd-Nabigh-Rifqi.pdf" target="_blank" rel="noopener">Resume (CV)</a>
+                            <a class="text-sm font-medium hover:opacity-50 transition-opacity text-white" href="/CV-Mohd-Nabigh-Rifqi.pdf" target="_blank" rel="noopener"><T en="Resume (CV)" id="Unduh CV" /></a>
                         </nav>
                     </div>
                 </div>
                 <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-6 opacity-30">
-                    <span class="font-label-caps text-[9px] tracking-widest uppercase text-white">© {new Date().getFullYear()} Nabigh. All rights reserved.</span>
+                    <span class="font-label-caps text-[9px] tracking-widest uppercase text-white">© {new Date().getFullYear()} Nabigh. <T en="All rights reserved." id="Hak cipta dilindungi." /></span>
                 </div>
             </div>
         </div>

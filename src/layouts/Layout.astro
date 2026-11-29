@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import LangSwitch from '../components/LangSwitch.astro';
 
 interface Props {
 	title: string;
@@ -33,10 +34,18 @@ const iconNames = ['account_tree', 'arrow_outward', 'close', 'code', 'fact_check
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@100;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 		<link href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=${iconNames}&display=block`} rel="stylesheet" />
-		<script is:inline>document.documentElement.classList.add('js');</script>
+		<script is:inline>
+			document.documentElement.classList.add('js');
+			// Apply the saved language before first paint so the page never flashes the other language.
+			try {
+				var saved = localStorage.getItem('lang');
+				if (saved === 'en' || saved === 'id') document.documentElement.lang = saved;
+			} catch (e) {}
+		</script>
 	</head>
 	<body class="font-body selection:bg-white selection:text-black bg-background text-on-surface overflow-x-hidden">
 		<slot />
+		<LangSwitch />
 	</body>
 </html>
 
@@ -73,6 +82,12 @@ const iconNames = ['account_tree', 'arrow_outward', 'close', 'code', 'fact_check
 
 	.marquee-container {
 		mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+	}
+
+	/* Bilingual copy: show only the text that matches <html lang>. */
+	html:not([lang='id']) [data-lang='id'],
+	html[lang='id'] [data-lang='en'] {
+		display: none !important;
 	}
 
 	/* Scroll reveal: elements start hidden only when JS is running, so the page never goes blank without it. */

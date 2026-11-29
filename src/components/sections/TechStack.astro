@@ -1,39 +1,54 @@
 ---
 // "About Me": bio, quick facts, and the skill groups from the CV ("Tentang Saya" & "Keterampilan").
-const facts = [
-    { label: 'Based in', value: 'Tanjungpinang, Kepulauan Riau' },
-    { label: 'Education', value: 'S1 Teknologi Informasi, UMY' },
-    { label: 'Certified', value: 'BNSP System Analyst · Certiport IT Specialist' },
-    { label: 'Roles', value: 'System Analyst · UX Researcher · Web Developer' },
+import T from '../T.astro';
+import { same, type L } from '../../i18n';
+
+const facts: { label: L; value: L }[] = [
+    { label: { en: 'Based in', id: 'Domisili' }, value: same('Tanjungpinang, Kepulauan Riau') },
+    { label: { en: 'Education', id: 'Pendidikan' }, value: same('S1 Teknologi Informasi, UMY') },
+    { label: { en: 'Certified', id: 'Sertifikasi' }, value: same('BNSP System Analyst · Certiport IT Specialist') },
+    { label: { en: 'Roles', id: 'Peran' }, value: same('System Analyst · UX Researcher · Web Developer') },
 ];
 
-const capabilities = [
+const capabilities: { icon: string; area: L; title: L; desc: L; skills: string[] }[] = [
     {
         icon: 'palette',
-        area: 'Design',
-        title: 'UI/UX Design',
-        desc: 'User flows, wireframes, and prototypes built around how people actually use a product.',
+        area: same('Design'),
+        title: same('UI/UX Design'),
+        desc: {
+            en: 'User flows, wireframes, and prototypes built around how people actually use a product.',
+            id: 'User flow, wireframe, dan prototype yang dirancang dari cara orang benar-benar memakai sebuah produk.',
+        },
         skills: ['UI Design', 'UX Design', 'Wireframing & Prototyping (Figma)'],
     },
     {
         icon: 'fact_check',
-        area: 'Research',
-        title: 'Usability Research',
-        desc: 'Think Aloud sessions and usability tests that turn user behavior into concrete improvements.',
+        area: { en: 'Research', id: 'Riset' },
+        title: { en: 'Usability Research', id: 'Riset Usability' },
+        desc: {
+            en: 'Think Aloud sessions and usability tests that turn user behavior into concrete improvements.',
+            id: 'Sesi Think Aloud dan usability testing yang mengubah perilaku pengguna menjadi perbaikan yang konkret.',
+        },
         skills: ['Usability Testing', 'Think-Aloud Testing', 'Requirement Gathering'],
     },
     {
         icon: 'account_tree',
-        area: 'Analysis',
-        title: 'System Analysis',
-        desc: 'Requirements, business processes, and system design documented before a line of code is written.',
+        area: { en: 'Analysis', id: 'Analisis' },
+        title: { en: 'System Analysis', id: 'Analisis Sistem' },
+        desc: {
+            en: 'Requirements, business processes, and system design documented before a line of code is written.',
+            id: 'Kebutuhan, proses bisnis, dan rancangan sistem didokumentasikan sebelum satu baris kode pun ditulis.',
+        },
         skills: ['Software Requirements Analysis', 'System Analysis & Design', 'Business Process Analysis'],
     },
     {
         icon: 'code',
-        area: 'Build & Test',
-        title: 'Development & QA',
-        desc: 'Web systems built with Laravel and MySQL, then tested against the requirements they came from.',
+        area: { en: 'Build & Test', id: 'Bangun & Uji' },
+        title: same('Development & QA'),
+        desc: {
+            en: 'Web systems built with Laravel and MySQL, then tested against the requirements they came from.',
+            id: 'Sistem web dibangun dengan Laravel dan MySQL, lalu diuji terhadap kebutuhan yang menjadi dasarnya.',
+        },
         skills: ['Web Development', 'Frontend Development', 'HTML, CSS & JavaScript', 'MySQL & Database Management', 'Software Testing'],
     },
 ];
@@ -43,33 +58,42 @@ const capabilities = [
         <!-- Bio -->
         <div class="lg:col-span-5 reveal-up">
             <div class="lg:sticky lg:top-32">
-                <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-6">About Me</span>
+                <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-6"><T en="About Me" id="Tentang Saya" /></span>
                 <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter leading-[0.95] text-white mb-8">
-                    From user needs<br /><span class="text-white/40">to working systems.</span>
+                    <span data-lang="en">From user needs<br /><span class="text-white/40">to working systems.</span></span>
+                    <span data-lang="id">Dari kebutuhan pengguna<br /><span class="text-white/40">menjadi sistem yang berjalan.</span></span>
                 </h2>
                 <div class="space-y-5 text-on-surface-variant text-lg font-light leading-relaxed max-w-xl">
-                    <p>
+                    <p data-lang="en">
                         I'm an Information Technology graduate from Universitas Muhammadiyah Yogyakarta and a{' '}<span class="text-white font-normal">BNSP Certified System Analyst</span>, working across system analysis, UX research, and web development.
                     </p>
-                    <p>
+                    <p data-lang="id">
+                        Saya lulusan Teknologi Informasi Universitas Muhammadiyah Yogyakarta dan{' '}<span class="text-white font-normal">Certified System Analyst (BNSP)</span>, dengan pengalaman di analisis sistem, riset UX, dan pengembangan web.
+                    </p>
+                    <p data-lang="en">
                         I start with the people who will use a system, gathering their needs and mapping functional requirements and process flows.
                         Then I design the database, wireframes, and prototypes before building it with Laravel and MySQL.
                         Along the way I validate decisions with Think Aloud sessions and usability testing.
+                    </p>
+                    <p data-lang="id">
+                        Saya memulai dari orang-orang yang akan memakai sistem, dengan menggali kebutuhan mereka lalu menyusun kebutuhan fungsional dan alur prosesnya.
+                        Setelah itu saya merancang basis data, wireframe, dan prototype sebelum mengimplementasikannya dengan Laravel dan MySQL.
+                        Setiap keputusan saya validasi melalui sesi Think Aloud dan usability testing.
                     </p>
                 </div>
 
                 <dl class="mt-10 border-t border-white/10">
                     {facts.map((fact) => (
                         <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-4 border-b border-white/10">
-                            <dt class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 sm:w-28 shrink-0">{fact.label}</dt>
-                            <dd class="text-sm text-white">{fact.value}</dd>
+                            <dt class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 sm:w-28 shrink-0"><T l={fact.label} /></dt>
+                            <dd class="text-sm text-white"><T l={fact.value} /></dd>
                         </div>
                     ))}
                 </dl>
 
                 <div class="mt-10 flex flex-wrap gap-4">
-                    <a href="/CV-Mohd-Nabigh-Rifqi.pdf" target="_blank" rel="noopener" class="inline-flex h-10 items-center justify-center gap-2 rounded-full px-8 bg-white text-black hover:bg-white/90 transition-colors font-label-caps text-[11px] font-bold tracking-widest">DOWNLOAD CV <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_outward</span></a>
-                    <a href="#contact" class="inline-flex h-10 items-center justify-center rounded-full px-8 border border-white/15 text-white hover:bg-white/10 transition-colors font-label-caps text-[11px] font-bold tracking-widest">CONTACT</a>
+                    <a href="/CV-Mohd-Nabigh-Rifqi.pdf" target="_blank" rel="noopener" class="inline-flex h-10 items-center justify-center gap-2 rounded-full px-8 bg-white text-black hover:bg-white/90 transition-colors font-label-caps text-[11px] font-bold tracking-widest"><T en="DOWNLOAD CV" id="UNDUH CV" /> <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_outward</span></a>
+                    <a href="#contact" class="inline-flex h-10 items-center justify-center rounded-full px-8 border border-white/15 text-white hover:bg-white/10 transition-colors font-label-caps text-[11px] font-bold tracking-widest"><T en="CONTACT" id="KONTAK" /></a>
                 </div>
             </div>
         </div>
@@ -80,11 +104,11 @@ const capabilities = [
                 <article class="glass-card rounded-lg p-8 md:p-10 flex flex-col group reveal-up" data-delay={String(i * 0.08)}>
                     <div class="flex items-center justify-between mb-10">
                         <span class="material-symbols-outlined text-4xl text-white/50 group-hover:text-[#d2ff00] transition-colors" aria-hidden="true">{cap.icon}</span>
-                        <span class="font-label-caps text-[10px] tracking-widest uppercase text-white/40">0{i + 1} / {cap.area}</span>
+                        <span class="font-label-caps text-[10px] tracking-widest uppercase text-white/40">0{i + 1} / <T l={cap.area} /></span>
                     </div>
-                    <h3 class="font-display text-2xl font-bold tracking-tight text-white">{cap.title}</h3>
-                    <p class="text-on-surface-variant text-sm font-light leading-relaxed mt-3">{cap.desc}</p>
-                    <ul class="flex flex-wrap gap-2 mt-8 pt-6 border-t border-white/5" aria-label={`${cap.title} skills`}>
+                    <h3 class="font-display text-2xl font-bold tracking-tight text-white"><T l={cap.title} /></h3>
+                    <p class="text-on-surface-variant text-sm font-light leading-relaxed mt-3"><T l={cap.desc} /></p>
+                    <ul class="flex flex-wrap gap-2 mt-8 pt-6 border-t border-white/5" aria-label={`${cap.title.en} skills`}>
                         {cap.skills.map((skill) => (
                             <li class="px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[9px] tracking-wider uppercase text-white/70">{skill}</li>
                         ))}

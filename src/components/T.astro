@@ -1,0 +1,15 @@
+---
+// Renders a bilingual string. Pass either `l={{ en, id }}` or `en="…" id="…"`.
+import type { L } from '../i18n';
+
+interface Props {
+    l?: L;
+    en?: string;
+    id?: string;
+}
+
+const { l } = Astro.props;
+const en = Astro.props.en ?? l?.en ?? '';
+const id = Astro.props.id ?? l?.id ?? '';
+---
+{en === id ? en : <><span data-lang="en">{en}</span><span data-lang="id">{id}</span></>}

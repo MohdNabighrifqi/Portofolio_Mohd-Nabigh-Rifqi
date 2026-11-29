@@ -15,60 +15,106 @@ import { getImage } from 'astro:assets';
 import simadangHome from '../../assets/projects/simadang-home.jpg';
 import simadangPeta from '../../assets/projects/simadang-peta.jpg';
 import simadangStatistik from '../../assets/projects/simadang-statistik.jpg';
+import T from '../T.astro';
+import { same, type L } from '../../i18n';
 
 const SIMADANG_URL = 'https://simadang-production.up.railway.app/';
 
 type Entry = {
-    period: string;
-    role: string;
-    org: string;
+    period: L;
+    role: L;
+    org: L;
     place: string;
-    kind: string;
-    points: string[];
+    kind: L;
+    points: L[];
     project?: string;
     highlight?: boolean;
 };
 
+const KIND = {
+    thesis: { en: 'Thesis', id: 'Skripsi' },
+    capstone: same('Capstone'),
+    internship: { en: 'Internship', id: 'Magang' },
+    organization: { en: 'Organization', id: 'Organisasi' },
+    committee: { en: 'Committee', id: 'Kepanitiaan' },
+} satisfies Record<string, L>;
+
 // Internship & project experience: mirrors "Pengalaman Magang & Project" in the CV (newest first).
 const experiences: Entry[] = [
     {
-        period: '2026',
-        role: 'System Analyst & Web Developer',
-        org: 'Thesis Project: SIMADANG, Dugong Conservation Information System',
+        period: same('2026'),
+        role: same('System Analyst & Web Developer'),
+        org: {
+            en: 'Thesis Project: SIMADANG, Dugong Conservation Information System',
+            id: 'Tugas Akhir (Skripsi): SIMADANG, Sistem Informasi Konservasi Dugong',
+        },
         place: 'Yogyakarta',
-        kind: 'Thesis',
+        kind: KIND.thesis,
         project: 'simadang',
         points: [
-            'Analyzed user needs and dugong-conservation data processes as the basis for a web-based information system.',
-            'Designed functional requirements, process flows, database structure, and the user interface for conservation data management.',
-            'Built the system with Laravel and MySQL, integrating dugong sightings, public reports, distribution maps, and conservation statistics.',
-            'Designed public reporting with admin report management and verification, then tested the system against user needs.',
+            {
+                en: 'Analyzed user needs and dugong-conservation data processes as the basis for a web-based information system.',
+                id: 'Menganalisis kebutuhan pengguna dan proses pengelolaan data konservasi dugong sebagai dasar pengembangan sistem informasi berbasis web.',
+            },
+            {
+                en: 'Designed functional requirements, process flows, database structure, and the user interface for conservation data management.',
+                id: 'Merancang kebutuhan fungsional, alur proses, struktur basis data, dan antarmuka pengguna untuk mendukung pengelolaan informasi konservasi.',
+            },
+            {
+                en: 'Built the system with Laravel and MySQL, integrating dugong sightings, public reports, distribution maps, and conservation statistics.',
+                id: 'Mengembangkan sistem menggunakan Laravel dan MySQL yang mengintegrasikan data kemunculan dugong, laporan masyarakat, peta persebaran, dan statistik konservasi.',
+            },
+            {
+                en: 'Designed public reporting with admin report management and verification, then tested the system against user needs.',
+                id: 'Merancang fitur pelaporan masyarakat serta pengelolaan dan verifikasi laporan oleh administrator, lalu menguji sistem agar alur aplikasi sesuai kebutuhan pengguna.',
+            },
         ],
     },
     {
-        period: '2025 – 2026',
-        role: 'Web Developer',
-        org: 'Capstone Project: LMS SMP Negeri 2 Merapi Barat',
+        period: same('2025 – 2026'),
+        role: same('Web Developer'),
+        org: same('Capstone Project: LMS SMP Negeri 2 Merapi Barat'),
         place: 'Yogyakarta',
-        kind: 'Capstone',
+        kind: KIND.capstone,
         project: 'lms',
         points: [
-            'Analyzed requirements for a web-based learning system supporting teaching and learning activities.',
-            'Designed the system structure, user interface, and features around the needs of teachers and students.',
-            'Developed the web application with a focus on functionality, ease of use, and information management.',
+            {
+                en: 'Analyzed requirements for a web-based learning system supporting teaching and learning activities.',
+                id: 'Menganalisis kebutuhan sistem pembelajaran berbasis web untuk mendukung pengelolaan kegiatan belajar mengajar.',
+            },
+            {
+                en: 'Designed the system structure, user interface, and features around the needs of teachers and students.',
+                id: 'Merancang struktur sistem, antarmuka pengguna, dan fitur yang disesuaikan dengan kebutuhan guru dan siswa.',
+            },
+            {
+                en: 'Developed the web application with a focus on functionality, ease of use, and information management.',
+                id: 'Mengembangkan aplikasi web dengan memperhatikan fungsionalitas, kemudahan penggunaan, dan pengelolaan informasi.',
+            },
         ],
     },
     {
-        period: 'Oct – Dec 2025',
-        role: 'UX Research & Usability Testing Intern',
-        org: 'Direktorat Digital dan Informasi (DDI) UMY',
+        period: { en: 'Oct – Dec 2025', id: 'Okt – Des 2025' },
+        role: same('UX Research & Usability Testing Intern'),
+        org: same('Direktorat Digital dan Informasi (DDI) UMY'),
         place: 'Yogyakarta',
-        kind: 'Internship',
+        kind: KIND.internship,
         points: [
-            'Researched how prospective students search for information on university websites using Think Aloud with 15 grade-12 respondents.',
-            'Ran usability testing and an interface comparison of four university websites (UMY, UGM, UII, Telkom) across seven test scenarios.',
-            'Evaluated interface performance with Task Success Rate and Task Efficiency.',
-            'Delivered affinity mapping, personas, user journeys, and interface improvement recommendations.',
+            {
+                en: 'Researched how prospective students search for information on university websites using Think Aloud with 15 grade-12 respondents.',
+                id: 'Meneliti pola pencarian informasi calon mahasiswa pada website perguruan tinggi menggunakan metode Think Aloud dengan 15 responden siswa SMA kelas XII.',
+            },
+            {
+                en: 'Ran usability testing and an interface comparison of four university websites (UMY, UGM, UII, Telkom) across seven test scenarios.',
+                id: 'Melaksanakan usability testing dan perbandingan antarmuka empat website perguruan tinggi (UMY, UGM, UII, dan Telkom) menggunakan tujuh skenario pengujian.',
+            },
+            {
+                en: 'Evaluated interface performance with Task Success Rate and Task Efficiency.',
+                id: 'Mengevaluasi performa antarmuka berdasarkan Task Success Rate dan Task Efficiency untuk mengidentifikasi keberhasilan dan efisiensi penyelesaian tugas.',
+            },
+            {
+                en: 'Delivered affinity mapping, personas, user journeys, and interface improvement recommendations.',
+                id: 'Menyusun hasil penelitian berupa affinity mapping, persona, user journey, dan rekomendasi perbaikan antarmuka.',
+            },
         ],
     },
 ];
@@ -76,75 +122,114 @@ const experiences: Entry[] = [
 // Campus organizations: mirrors "Pengalaman Organisasi" in the CV (newest first).
 const organizations: Entry[] = [
     {
-        period: '2024 – 2025',
-        role: 'Member, Human Resource Development (PSDM)',
-        org: 'KMTI UMY',
+        period: same('2024 – 2025'),
+        role: {
+            en: 'Member, Human Resource Development (PSDM)',
+            id: 'Anggota Divisi Pengembangan Sumber Daya Manusia (PSDM)',
+        },
+        org: same('KMTI UMY'),
         place: 'Yogyakarta',
-        kind: 'Organization',
+        kind: KIND.organization,
         points: [
-            'Took part in member development and capacity-building programs.',
-            'Helped plan and run internal activities and supported coordination between members.',
+            {
+                en: 'Took part in member development and capacity-building programs.',
+                id: 'Berpartisipasi dalam kegiatan pengembangan sumber daya manusia dan peningkatan kapasitas anggota organisasi.',
+            },
+            {
+                en: 'Helped plan and run internal activities and supported coordination between members.',
+                id: 'Berkolaborasi dalam perencanaan dan pelaksanaan kegiatan internal serta mendukung koordinasi antaranggota.',
+            },
         ],
     },
     {
-        period: '2024',
-        role: 'Member, Sponsorship Division',
-        org: 'IT Specta 12',
+        period: same('2024'),
+        role: { en: 'Member, Sponsorship Division', id: 'Anggota Divisi Sponsorship' },
+        org: same('IT Specta 12'),
         place: 'Yogyakarta',
-        kind: 'Committee',
+        kind: KIND.committee,
         points: [
-            'Supported sourcing and managing sponsorship partnerships with external parties.',
-            'Communicated and coordinated with prospective partners to meet the event’s needs.',
+            {
+                en: 'Supported sourcing and managing sponsorship partnerships with external parties.',
+                id: 'Mendukung pencarian dan pengelolaan kerja sama sponsorship dengan pihak eksternal.',
+            },
+            {
+                en: 'Communicated and coordinated with prospective partners to meet the event’s needs.',
+                id: 'Melakukan komunikasi dan koordinasi dengan calon mitra untuk memenuhi kebutuhan penyelenggaraan acara.',
+            },
         ],
     },
     {
-        period: '2023 – 2024',
-        role: 'Member, Strategic Studies (Kastrad)',
-        org: 'KMTI UMY',
+        period: same('2023 – 2024'),
+        role: { en: 'Member, Strategic Studies (Kastrad)', id: 'Anggota Divisi Kajian Strategis (Kastrad)' },
+        org: same('KMTI UMY'),
         place: 'Yogyakarta',
-        kind: 'Organization',
+        kind: KIND.organization,
         points: [
-            'Took part in studies and discussions on strategic student issues.',
-            'Helped develop ideas as material for discussion and organizational evaluation.',
+            {
+                en: 'Took part in studies and discussions on strategic student issues.',
+                id: 'Berpartisipasi dalam kajian dan diskusi terkait isu strategis di lingkungan mahasiswa.',
+            },
+            {
+                en: 'Helped develop ideas as material for discussion and organizational evaluation.',
+                id: 'Membantu menyusun dan mengembangkan gagasan sebagai bahan diskusi serta evaluasi organisasi.',
+            },
         ],
     },
     {
-        period: '2023',
-        role: 'Head Coordinator, Event Division',
-        org: 'Mataf (IT Department Orientation), UMY',
+        period: same('2023'),
+        role: { en: 'Head Coordinator, Event Division', id: 'Kepala Koordinator Divisi Acara' },
+        org: {
+            en: 'Mataf (IT Department Orientation), UMY',
+            id: 'Mataf (Ospek Jurusan Teknologi Informasi), UMY',
+        },
         place: 'Yogyakarta',
-        kind: 'Committee',
+        kind: KIND.committee,
         highlight: true,
         points: [
-            'Led the event division in designing the concept, rundown, and activities of the orientation for new students.',
-            'Assigned tasks within the division and monitored preparation so every session ran on time.',
-            'Coordinated with other divisions, department staff, and speakers to keep the event on plan.',
+            {
+                en: 'Led the event division in designing the concept, rundown, and activities of the orientation for new students.',
+                id: 'Memimpin divisi acara dalam merancang konsep, susunan acara, dan rangkaian kegiatan pengenalan lingkungan jurusan bagi mahasiswa baru.',
+            },
+            {
+                en: 'Assigned tasks within the division and monitored preparation so every session ran on time.',
+                id: 'Mengatur pembagian tugas anggota divisi acara serta memantau persiapan setiap sesi agar berjalan tepat waktu.',
+            },
+            {
+                en: 'Coordinated with other divisions, department staff, and speakers to keep the event on plan.',
+                id: 'Berkoordinasi dengan divisi lain, pengurus jurusan, dan pemateri untuk memastikan kegiatan terlaksana sesuai rencana.',
+            },
         ],
     },
     {
-        period: '2023',
-        role: 'Member, Event Division',
-        org: 'IT Specta 11',
+        period: same('2023'),
+        role: { en: 'Member, Event Division', id: 'Anggota Divisi Acara' },
+        org: same('IT Specta 11'),
         place: 'Yogyakarta',
-        kind: 'Committee',
+        kind: KIND.committee,
         points: [
-            'Took part in planning and running the event’s activities.',
-            'Coordinated with the committee to keep the event on its rundown.',
+            {
+                en: 'Took part in planning and running the event’s activities.',
+                id: 'Berpartisipasi dalam perencanaan dan pelaksanaan rangkaian kegiatan acara.',
+            },
+            {
+                en: 'Coordinated with the committee to keep the event on its rundown.',
+                id: 'Berkoordinasi dengan panitia untuk memastikan acara berjalan sesuai susunan acara.',
+            },
         ],
     },
 ];
 
-const tabs = [
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'organization', label: 'Organization' },
+const tabs: { id: string; label: L }[] = [
+    { id: 'experience', label: { en: 'Experience', id: 'Pengalaman' } },
+    { id: 'projects', label: { en: 'Projects', id: 'Proyek' } },
+    { id: 'organization', label: { en: 'Organization', id: 'Organisasi' } },
 ];
 
 const simadangCover = await getImage({ src: simadangHome, width: 960, format: 'webp' });
 const simadangShots = [
-    { label: 'Beranda', img: await getImage({ src: simadangHome, width: 1440, format: 'webp' }) },
-    { label: 'Peta Sebaran', img: await getImage({ src: simadangPeta, width: 1440, format: 'webp' }) },
-    { label: 'Statistik', img: await getImage({ src: simadangStatistik, width: 1440, format: 'webp' }) },
+    { label: { en: 'Home', id: 'Beranda' }, img: await getImage({ src: simadangHome, width: 1440, format: 'webp' }) },
+    { label: { en: 'Distribution Map', id: 'Peta Sebaran' }, img: await getImage({ src: simadangPeta, width: 1440, format: 'webp' }) },
+    { label: { en: 'Statistics', id: 'Statistik' }, img: await getImage({ src: simadangStatistik, width: 1440, format: 'webp' }) },
 ];
 
 const simadangTech = [
@@ -169,9 +254,9 @@ const lmsTech = [
     <div class="max-w-container-max mx-auto">
         <div class="flex flex-col lg:flex-row justify-between lg:items-end gap-12 mb-20">
             <div class="reveal-up">
-                <h2 class="font-display text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-white">EXPERIENCE</h2>
+                <h2 class="font-display text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-white"><T en="EXPERIENCE" id="PENGALAMAN" /></h2>
                 <p class="text-on-surface-variant max-w-md font-light">
-                    Internships, projects, and campus organizations. From researching how users behave to engineering the systems they rely on.
+                    <T en="Internships, projects, and campus organizations. From researching how users behave to engineering the systems they rely on." id="Magang, proyek, dan organisasi kampus. Dari meneliti perilaku pengguna hingga membangun sistem yang mereka andalkan." />
                 </p>
             </div>
 
@@ -187,7 +272,7 @@ const lmsTech = [
                         aria-selected={i === 0 ? 'true' : 'false'}
                         data-tab={tab.id}
                         class:list={['switcher-btn relative flex-1 py-4 font-label-caps text-[10px] sm:text-[11px] font-bold tracking-widest uppercase z-10 transition-colors', i === 0 ? 'text-black' : 'text-white/50 hover:text-white']}>
-                        {tab.label}
+                        <T l={tab.label} />
                     </button>
                 ))}
             </div>
@@ -202,21 +287,21 @@ const lmsTech = [
                         {experiences.map((item) => (
                             <li class="glass-card rounded-lg p-8 md:p-10">
                                 <div class="flex flex-wrap items-center gap-3 mb-5">
-                                    <span class="px-3 py-1 rounded-full bg-[#d2ff00] text-black font-label-caps text-[10px] font-bold tracking-widest uppercase">{item.period}</span>
-                                    <span class="px-3 py-1 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase text-white/60">{item.kind}</span>
+                                    <span class="px-3 py-1 rounded-full bg-[#d2ff00] text-black font-label-caps text-[10px] font-bold tracking-widest uppercase"><T l={item.period} /></span>
+                                    <span class="px-3 py-1 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase text-white/60"><T l={item.kind} /></span>
                                 </div>
-                                <h3 class="font-display text-2xl md:text-3xl font-bold tracking-tight text-white">{item.role}</h3>
-                                <p class="text-white/60 text-sm mt-2">{item.org} &middot; {item.place}</p>
+                                <h3 class="font-display text-2xl md:text-3xl font-bold tracking-tight text-white"><T l={item.role} /></h3>
+                                <p class="text-white/60 text-sm mt-2"><T l={item.org} /> &middot; {item.place}</p>
                                 <ul class="mt-6 space-y-3">
                                     {item.points.map((point) => (
                                         <li class="flex gap-3 text-on-surface-variant text-sm md:text-base font-light leading-relaxed">
                                             <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-[#d2ff00]" aria-hidden="true"></span>
-                                            <span>{point}</span>
+                                            <span><T l={point} /></span>
                                         </li>
                                     ))}
                                 </ul>
                                 {item.project && (
-                                    <button type="button" class="project-detail-btn mt-8 inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-[#d2ff00] hover:opacity-70 transition-opacity cursor-pointer" data-project={item.project}>VIEW PROJECT <span class="material-symbols-outlined text-sm">arrow_outward</span></button>
+                                    <button type="button" class="project-detail-btn mt-8 inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-[#d2ff00] hover:opacity-70 transition-opacity cursor-pointer" data-project={item.project}><T en="VIEW PROJECT" id="LIHAT PROYEK" /> <span class="material-symbols-outlined text-sm">arrow_outward</span></button>
                                 )}
                             </li>
                         ))}
@@ -224,7 +309,7 @@ const lmsTech = [
 
                     <aside class="lg:col-span-4 flex flex-col gap-6">
                         <div class="glass-card p-10 rounded-lg">
-                            <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-6">Education</span>
+                            <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-6"><T en="Education" id="Pendidikan" /></span>
                             <div class="font-display text-5xl font-black mb-4 text-white">S1</div>
                             <h4 class="font-display text-xl font-bold text-white">Teknologi Informasi</h4>
                             <p class="text-on-surface-variant text-sm font-light leading-relaxed mt-2">Universitas Muhammadiyah Yogyakarta</p>
@@ -232,13 +317,13 @@ const lmsTech = [
                         </div>
                         <div class="glass-card p-10 rounded-lg">
                             <span class="material-symbols-outlined text-4xl mb-6 text-white">fact_check</span>
-                            <h4 class="font-display text-2xl font-bold mb-6 text-white">Usability Research at DDI</h4>
+                            <h4 class="font-display text-2xl font-bold mb-6 text-white"><T en="Usability Research at DDI" id="Riset Usability di DDI" /></h4>
                             <dl class="grid grid-cols-3 gap-4">
-                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2">Respondents</dt><dd class="font-display text-3xl font-black text-white">15</dd></div>
-                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2">Websites</dt><dd class="font-display text-3xl font-black text-white">4</dd></div>
-                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2">Scenarios</dt><dd class="font-display text-3xl font-black text-white">7</dd></div>
+                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2"><T en="Respondents" id="Responden" /></dt><dd class="font-display text-3xl font-black text-white">15</dd></div>
+                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2"><T en="Websites" id="Website" /></dt><dd class="font-display text-3xl font-black text-white">4</dd></div>
+                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2"><T en="Scenarios" id="Skenario" /></dt><dd class="font-display text-3xl font-black text-white">7</dd></div>
                             </dl>
-                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mt-6">Think Aloud and comparative usability testing measured with Task Success Rate and Task Efficiency.</p>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mt-6"><T en="Think Aloud and comparative usability testing measured with Task Success Rate and Task Efficiency." id="Think Aloud dan usability testing komparatif yang diukur dengan Task Success Rate dan Task Efficiency." /></p>
                         </div>
                     </aside>
                 </div>
@@ -250,13 +335,13 @@ const lmsTech = [
                     <!-- Project 1: SIMADANG -->
                     <div class="glass-card rounded-lg overflow-hidden flex flex-col group">
                         <div class="relative aspect-video overflow-hidden bg-[#141414] border-b border-white/5">
-                            <img src={simadangCover.src} alt="Halaman beranda SIMADANG" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                            <img src={simadangCover.src} alt="SIMADANG home page" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/60 via-transparent to-transparent pointer-events-none"></div>
                         </div>
                         <div class="p-10 flex flex-col flex-1">
-                            <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">System Analyst &amp; Web Developer &bull; Thesis Project</span>
+                            <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">System Analyst &amp; Web Developer &bull; <T en="Thesis Project" id="Tugas Akhir (Skripsi)" /></span>
                             <h3 class="font-display text-3xl font-bold mb-4 text-white">SIMADANG</h3>
-                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6">Web-based information system supporting dugong conservation, with sighting reports, GPS location tagging, distribution mapping, report verification, and centralized data management.</p>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6"><T en="Web-based information system supporting dugong conservation, with sighting reports, GPS location tagging, distribution mapping, report verification, and centralized data management." id="Sistem informasi berbasis web untuk mendukung konservasi dugong, dengan pelaporan penampakan, penandaan lokasi GPS, peta persebaran, verifikasi laporan, dan pengelolaan data terpusat." /></p>
                             <div class="flex flex-wrap gap-2 mb-8">
                                 {simadangTech.map((t) => (
                                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[9px] tracking-widest uppercase text-white/70">
@@ -267,7 +352,7 @@ const lmsTech = [
                             </div>
                             <div class="mt-auto pt-6 border-t border-white/5 flex items-center gap-8">
                                 <button type="button" class="project-detail-btn inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-[#d2ff00] hover:opacity-70 transition-opacity cursor-pointer" data-project="simadang">DETAIL <span class="material-symbols-outlined text-sm">arrow_outward</span></button>
-                                <a href={SIMADANG_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-white/60 hover:text-white transition-colors">LIVE SITE <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+                                <a href={SIMADANG_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-white/60 hover:text-white transition-colors"><T en="LIVE SITE" id="SITUS LIVE" /> <span class="material-symbols-outlined text-sm">open_in_new</span></a>
                             </div>
                         </div>
                     </div>
@@ -280,7 +365,7 @@ const lmsTech = [
                         <div class="p-10 flex flex-col flex-1">
                             <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">Web Developer &bull; Capstone Project</span>
                             <h3 class="font-display text-3xl font-bold mb-4 text-white">LMS SMP N 2 Merapi Barat</h3>
-                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6">Learning Management System supporting digital learning and education activity management.</p>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6"><T en="Learning Management System supporting digital learning and education activity management." id="Learning Management System untuk mendukung pembelajaran digital dan pengelolaan kegiatan belajar mengajar." /></p>
                             <div class="flex flex-wrap gap-2 mb-8">
                                 {lmsTech.map((t) => (
                                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[9px] tracking-widest uppercase text-white/70">
@@ -303,17 +388,17 @@ const lmsTech = [
                     {organizations.map((item) => (
                         <li class:list={['glass-card rounded-lg p-8 md:p-10', item.highlight && 'border-[#d2ff00]/40!']}>
                             <div class="flex flex-wrap items-center gap-3 mb-5">
-                                <span class="px-3 py-1 rounded-full bg-white text-black font-label-caps text-[10px] font-bold tracking-widest uppercase">{item.period}</span>
-                                <span class="px-3 py-1 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase text-white/60">{item.kind}</span>
-                                {item.highlight && <span class="px-3 py-1 rounded-full bg-[#d2ff00] text-black font-label-caps text-[10px] font-bold tracking-widest uppercase">Leadership</span>}
+                                <span class="px-3 py-1 rounded-full bg-white text-black font-label-caps text-[10px] font-bold tracking-widest uppercase"><T l={item.period} /></span>
+                                <span class="px-3 py-1 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase text-white/60"><T l={item.kind} /></span>
+                                {item.highlight && <span class="px-3 py-1 rounded-full bg-[#d2ff00] text-black font-label-caps text-[10px] font-bold tracking-widest uppercase"><T en="Leadership" id="Kepemimpinan" /></span>}
                             </div>
-                            <h3 class="font-display text-xl md:text-2xl font-bold tracking-tight text-white">{item.role}</h3>
-                            <p class="text-white/60 text-sm mt-2">{item.org} &middot; {item.place}</p>
+                            <h3 class="font-display text-xl md:text-2xl font-bold tracking-tight text-white"><T l={item.role} /></h3>
+                            <p class="text-white/60 text-sm mt-2"><T l={item.org} /> &middot; {item.place}</p>
                             <ul class="mt-6 space-y-3">
                                 {item.points.map((point) => (
                                     <li class="flex gap-3 text-on-surface-variant text-sm font-light leading-relaxed">
                                         <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-white/40" aria-hidden="true"></span>
-                                        <span>{point}</span>
+                                        <span><T l={point} /></span>
                                     </li>
                                 ))}
                             </ul>
@@ -326,17 +411,17 @@ const lmsTech = [
 </section>
 
 <!-- Project Detail Modal -->
-<div class="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/90 backdrop-blur-2xl hidden opacity-0 transition-opacity duration-300" id="project-modal" role="dialog" aria-modal="true" aria-label="Detail proyek">
+<div class="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/90 backdrop-blur-2xl hidden opacity-0 transition-opacity duration-300" id="project-modal" role="dialog" aria-modal="true" aria-label="Project details">
     <div class="modal-inner w-full max-w-4xl max-h-[85vh] overflow-y-auto glass-card rounded-2xl border-white/20 shadow-2xl scale-95 transition-transform duration-300" id="project-modal-inner">
         <div class="relative w-full aspect-video shrink-0">
             <div class="project-detail-image absolute inset-0 bg-[#141414] border-b border-white/5" data-project="simadang">
-                <img id="simadang-shot" src={simadangShots[0].img.src} alt={`SIMADANG: ${simadangShots[0].label}`} class="w-full h-full object-cover object-top" />
+                <img id="simadang-shot" src={simadangShots[0].img.src} alt={`SIMADANG: ${simadangShots[0].label.en}`} class="w-full h-full object-cover object-top" />
             </div>
             <div class="project-detail-image hidden absolute inset-0 bg-gradient-to-br from-white/[0.06] to-transparent flex items-center justify-center border-b border-white/5" data-project="lms">
                 <span class="material-symbols-outlined text-[160px] text-white/10">school</span>
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e0e] via-transparent to-transparent"></div>
-            <button class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all border border-white/10 group" id="close-project-modal" type="button" aria-label="Tutup">
+            <button class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all border border-white/10 group" id="close-project-modal" type="button" aria-label="Close">
                 <span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">close</span>
             </button>
         </div>
@@ -344,17 +429,16 @@ const lmsTech = [
         <div class="p-12 md:p-16">
             <!-- SIMADANG detail -->
             <div class="project-detail" data-project="simadang">
-                <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">System Analyst &amp; Web Developer &bull; Thesis Project</span>
+                <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">System Analyst &amp; Web Developer &bull; <T en="Thesis Project" id="Tugas Akhir (Skripsi)" /></span>
                 <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-white uppercase mb-6">SIMADANG</h2>
                 <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl mb-8">
-                    Web-based information system supporting dugong conservation, with sighting reports, GPS location tagging,
-                    distribution mapping, report verification, and centralized data management.
+                    <T en="Web-based information system supporting dugong conservation, with sighting reports, GPS location tagging, distribution mapping, report verification, and centralized data management." id="Sistem informasi berbasis web untuk mendukung konservasi dugong, dengan pelaporan penampakan, penandaan lokasi GPS, peta persebaran, verifikasi laporan, dan pengelolaan data terpusat." />
                 </p>
                 <div class="flex flex-wrap items-center gap-3 mb-12">
                     {simadangShots.map((shot, i) => (
-                        <button type="button" class:list={['simadang-shot-btn px-4 py-2 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase transition-colors', i === 0 ? 'bg-white text-black' : 'text-white/60 hover:text-white']} data-src={shot.img.src} data-label={shot.label} aria-pressed={i === 0 ? 'true' : 'false'}>{shot.label}</button>
+                        <button type="button" class:list={['simadang-shot-btn px-4 py-2 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase transition-colors', i === 0 ? 'bg-white text-black' : 'text-white/60 hover:text-white']} data-src={shot.img.src} data-label={shot.label.en} aria-pressed={i === 0 ? 'true' : 'false'}><T l={shot.label} /></button>
                     ))}
-                    <a href={SIMADANG_URL} target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#d2ff00] text-black font-label-caps text-[11px] font-bold tracking-widest hover:scale-[1.02] active:scale-95 transition-all">VISIT LIVE SITE <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+                    <a href={SIMADANG_URL} target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#d2ff00] text-black font-label-caps text-[11px] font-bold tracking-widest hover:scale-[1.02] active:scale-95 transition-all"><T en="VISIT LIVE SITE" id="KUNJUNGI SITUS" /> <span class="material-symbols-outlined text-sm">open_in_new</span></a>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-white/10">
                     <div>
@@ -378,7 +462,7 @@ const lmsTech = [
                         </ul>
                     </div>
                     <div>
-                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Infrastructure &amp; Deployment</h4>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4"><T en="Infrastructure & Deployment" id="Infrastruktur & Deployment" /></h4>
                         <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
                             <li>Docker (php:8.2-cli base image)</li>
                             <li>Render: application hosting</li>
@@ -387,7 +471,7 @@ const lmsTech = [
                         </ul>
                     </div>
                     <div>
-                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Other</h4>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4"><T en="Other" id="Lainnya" /></h4>
                         <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
                             <li>Composer &amp; NPM package managers</li>
                             <li>Laravel Tinker, Pint, Pail for dev tooling</li>
@@ -401,7 +485,7 @@ const lmsTech = [
                 <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">Web Developer &bull; Capstone Project</span>
                 <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-white uppercase mb-6">LMS SMP N 2 Merapi Barat</h2>
                 <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl mb-12">
-                    Learning Management System supporting digital learning and education activity management.
+                    <T en="Learning Management System supporting digital learning and education activity management." id="Learning Management System untuk mendukung pembelajaran digital dan pengelolaan kegiatan belajar mengajar." />
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-white/10">
                     <div>
@@ -435,7 +519,7 @@ const lmsTech = [
                         </ul>
                     </div>
                     <div class="md:col-span-2">
-                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Infrastructure</h4>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4"><T en="Infrastructure" id="Infrastruktur" /></h4>
                         <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
                             <li>Docker multi-stage build (Node for frontend build, PHP-CLI for backend/Composer)</li>
                             <li>Queue, cache, session, and broadcast all run on the database driver</li>
