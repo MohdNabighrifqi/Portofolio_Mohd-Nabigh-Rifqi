@@ -4,8 +4,9 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 const menuItems = [
+    { name: 'Experience', href: '#the-drive' },
     { name: 'About Me', href: '#about' },
-    { name: 'Project', href: '#the-drive' },
+    { name: 'Certifications', href: '#certifications-section' },
 ]
 
 type SiteHeaderProps = {
@@ -82,8 +83,8 @@ export function SiteHeader({ logoSrc }: SiteHeaderProps) {
                                     ))}
                                 </ul>
                             </div>
-                            {/* Between lg and xl the centered menu would collide with this label, so it only shows from xl up on desktop. */}
-                            <div className={cn('flex items-center gap-3 lg:hidden', !isScrolled && 'xl:flex')}>
+                            {/* The centered menu collides with this label below 2xl, so on desktop it only shows on very wide screens. */}
+                            <div className={cn('flex items-center gap-3 lg:hidden', !isScrolled && '2xl:flex')}>
                                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shrink-0"></div>
                                 <span className="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/70 whitespace-nowrap">Status: Open to Opportunities</span>
                             </div>

@@ -1,44 +1,96 @@
 ---
+// "About Me" — bio, quick facts, and the skill groups from the CV ("Tentang Saya" & "Keterampilan").
+const facts = [
+    { label: 'Based in', value: 'Tanjungpinang, Kepulauan Riau' },
+    { label: 'Education', value: 'S1 Teknologi Informasi, UMY' },
+    { label: 'Certified', value: 'BNSP System Analyst · Certiport IT Specialist' },
+    { label: 'Roles', value: 'System Analyst · UX Researcher · Web Developer' },
+];
+
+const capabilities = [
+    {
+        icon: 'palette',
+        area: 'Design',
+        title: 'UI/UX Design',
+        desc: 'User flows, wireframes, and prototypes built around how people actually use a product.',
+        skills: ['UI Design', 'UX Design', 'Wireframing & Prototyping (Figma)'],
+    },
+    {
+        icon: 'fact_check',
+        area: 'Research',
+        title: 'Usability Research',
+        desc: 'Think Aloud sessions and usability tests that turn user behavior into concrete improvements.',
+        skills: ['Usability Testing', 'Think-Aloud Testing', 'Requirement Gathering'],
+    },
+    {
+        icon: 'account_tree',
+        area: 'Analysis',
+        title: 'System Analysis',
+        desc: 'Requirements, business processes, and system design documented before a line of code is written.',
+        skills: ['Software Requirements Analysis', 'System Analysis & Design', 'Business Process Analysis'],
+    },
+    {
+        icon: 'code',
+        area: 'Build & Test',
+        title: 'Development & QA',
+        desc: 'Web systems built with Laravel and MySQL, then tested against the requirements they came from.',
+        skills: ['Web Development', 'Frontend Development', 'HTML, CSS & JavaScript', 'MySQL & Database Management', 'Software Testing'],
+    },
+];
 ---
 <section id="about" class="py-32 px-margin-mobile md:px-margin-desktop bg-[#0a0a0a]">
-    <div class="max-w-container-max mx-auto">
-        <div class="mb-20 reveal-up">
-            <h2 class="font-display text-5xl md:text-8xl font-black tracking-tighter uppercase leading-[0.8] mb-8 text-white">ABOUT<br/><span class="opacity-10">ME</span></h2>
-            <p class="text-on-surface-variant max-w-xl font-light text-lg">
-                Information Technology student focused on UI/UX, usability evaluation, and software testing &mdash; with hands-on experience in web-based system development and user research.
-            </p>
+    <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12">
+        <!-- Bio -->
+        <div class="lg:col-span-5 reveal-up">
+            <div class="lg:sticky lg:top-32">
+                <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-6">About Me</span>
+                <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter leading-[0.95] text-white mb-8">
+                    From user needs<br /><span class="text-white/40">to working systems.</span>
+                </h2>
+                <div class="space-y-5 text-on-surface-variant text-lg font-light leading-relaxed max-w-xl">
+                    <p>
+                        I'm an Information Technology graduate from Universitas Muhammadiyah Yogyakarta and a{' '}<span class="text-white font-normal">BNSP Certified System Analyst</span>, working across system analysis, UX research, and web development.
+                    </p>
+                    <p>
+                        I start with the people who will use a system &mdash; gathering their needs and mapping functional requirements and process flows &mdash;
+                        then design the database, wireframes, and prototypes before building it with Laravel and MySQL.
+                        Along the way I validate decisions with Think Aloud sessions and usability testing.
+                    </p>
+                </div>
+
+                <dl class="mt-10 border-t border-white/10">
+                    {facts.map((fact) => (
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-4 border-b border-white/10">
+                            <dt class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 sm:w-28 shrink-0">{fact.label}</dt>
+                            <dd class="text-sm text-white">{fact.value}</dd>
+                        </div>
+                    ))}
+                </dl>
+
+                <div class="mt-10 flex flex-wrap gap-4">
+                    <a href="/CV-Mohd-Nabigh-Rifqi.pdf" target="_blank" rel="noopener" class="inline-flex h-10 items-center justify-center gap-2 rounded-full px-8 bg-white text-black hover:bg-white/90 transition-colors font-label-caps text-[11px] font-bold tracking-widest">DOWNLOAD CV <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_outward</span></a>
+                    <a href="#contact" class="inline-flex h-10 items-center justify-center rounded-full px-8 border border-white/15 text-white hover:bg-white/10 transition-colors font-label-caps text-[11px] font-bold tracking-widest">CONTACT</a>
+                </div>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Skill 1 -->
-            <div class="glass-card p-12 rounded-lg min-h-[400px] flex flex-col justify-end group reveal-up" data-delay="0.1">
-                <div class="mb-auto">
-                    <span class="material-symbols-outlined text-5xl text-white/40 group-hover:text-white transition-colors">palette</span>
-                </div>
-                <div class="font-label-caps text-[10px] tracking-widest uppercase text-white/50 mb-2">Design</div>
-                <h4 class="font-display text-2xl font-bold uppercase text-white">UI/UX</h4>
-                <p class="text-on-surface-variant text-sm mt-4 font-light lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 transition-opacity">User interface design, user flow, wireframing, prototyping, and information architecture with a strong focus on user-centered design.</p>
-            </div>
-
-            <!-- Skill 2 -->
-            <div class="glass-card p-12 rounded-lg min-h-[400px] flex flex-col justify-end group reveal-up" data-delay="0.2">
-                <div class="mb-auto">
-                    <span class="material-symbols-outlined text-5xl text-white/40 group-hover:text-white transition-colors">fact_check</span>
-                </div>
-                <div class="font-label-caps text-[10px] tracking-widest uppercase text-white/50 mb-2">Research</div>
-                <h4 class="font-display text-2xl font-bold uppercase text-white">Usability</h4>
-                <p class="text-on-surface-variant text-sm mt-4 font-light lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 transition-opacity">Usability testing, Think Aloud, comparative evaluation, task analysis, and user satisfaction research to validate real-world effectiveness.</p>
-            </div>
-
-            <!-- Skill 3 -->
-            <div class="glass-card p-12 rounded-lg min-h-[400px] flex flex-col justify-end group reveal-up" data-delay="0.3">
-                <div class="mb-auto">
-                    <span class="material-symbols-outlined text-5xl text-white/40 group-hover:text-white transition-colors">bug_report</span>
-                </div>
-                <div class="font-label-caps text-[10px] tracking-widest uppercase text-white/50 mb-2">Quality</div>
-                <h4 class="font-display text-2xl font-bold uppercase text-white">Software Testing</h4>
-                <p class="text-on-surface-variant text-sm mt-4 font-light lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 transition-opacity">Black box testing, functional testing, test scenario and case design, and requirement-based error identification.</p>
-            </div>
+        <!-- Capabilities -->
+        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6 content-start">
+            {capabilities.map((cap, i) => (
+                <article class="glass-card rounded-lg p-8 md:p-10 flex flex-col group reveal-up" data-delay={String(i * 0.08)}>
+                    <div class="flex items-center justify-between mb-10">
+                        <span class="material-symbols-outlined text-4xl text-white/50 group-hover:text-[#d2ff00] transition-colors" aria-hidden="true">{cap.icon}</span>
+                        <span class="font-label-caps text-[10px] tracking-widest uppercase text-white/40">0{i + 1} / {cap.area}</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold tracking-tight text-white">{cap.title}</h3>
+                    <p class="text-on-surface-variant text-sm font-light leading-relaxed mt-3">{cap.desc}</p>
+                    <ul class="flex flex-wrap gap-2 mt-8 pt-6 border-t border-white/5" aria-label={`${cap.title} skills`}>
+                        {cap.skills.map((skill) => (
+                            <li class="px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[9px] tracking-wider uppercase text-white/70">{skill}</li>
+                        ))}
+                    </ul>
+                </article>
+            ))}
         </div>
     </div>
 </section>

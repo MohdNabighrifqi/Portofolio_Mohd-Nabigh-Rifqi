@@ -18,6 +18,128 @@ import simadangStatistik from '../../assets/projects/simadang-statistik.jpg';
 
 const SIMADANG_URL = 'https://simadang-production.up.railway.app/';
 
+type Entry = {
+    period: string;
+    role: string;
+    org: string;
+    place: string;
+    kind: string;
+    points: string[];
+    project?: string;
+    highlight?: boolean;
+};
+
+// Internship & project experience — mirrors "Pengalaman Magang & Project" in the CV (newest first).
+const experiences: Entry[] = [
+    {
+        period: '2026',
+        role: 'System Analyst & Web Developer',
+        org: 'Thesis Project — SIMADANG, Dugong Conservation Information System',
+        place: 'Yogyakarta',
+        kind: 'Thesis',
+        project: 'simadang',
+        points: [
+            'Analyzed user needs and dugong-conservation data processes as the basis for a web-based information system.',
+            'Designed functional requirements, process flows, database structure, and the user interface for conservation data management.',
+            'Built the system with Laravel and MySQL, integrating dugong sightings, public reports, distribution maps, and conservation statistics.',
+            'Designed public reporting with admin report management and verification, then tested the system against user needs.',
+        ],
+    },
+    {
+        period: '2025 – 2026',
+        role: 'Web Developer',
+        org: 'Capstone Project — LMS SMP Negeri 2 Merapi Barat',
+        place: 'Yogyakarta',
+        kind: 'Capstone',
+        project: 'lms',
+        points: [
+            'Analyzed requirements for a web-based learning system supporting teaching and learning activities.',
+            'Designed the system structure, user interface, and features around the needs of teachers and students.',
+            'Developed the web application with a focus on functionality, ease of use, and information management.',
+        ],
+    },
+    {
+        period: 'Oct – Dec 2025',
+        role: 'UX Research & Usability Testing Intern',
+        org: 'Direktorat Digital dan Informasi (DDI) UMY',
+        place: 'Yogyakarta',
+        kind: 'Internship',
+        points: [
+            'Researched how prospective students search for information on university websites using Think Aloud with 15 grade-12 respondents.',
+            'Ran usability testing and an interface comparison of four university websites (UMY, UGM, UII, Telkom) across seven test scenarios.',
+            'Evaluated interface performance with Task Success Rate and Task Efficiency.',
+            'Delivered affinity mapping, personas, user journeys, and interface improvement recommendations.',
+        ],
+    },
+];
+
+// Campus organizations — mirrors "Pengalaman Organisasi" in the CV (newest first).
+const organizations: Entry[] = [
+    {
+        period: '2024 – 2025',
+        role: 'Member, Human Resource Development (PSDM)',
+        org: 'KMTI UMY',
+        place: 'Yogyakarta',
+        kind: 'Organization',
+        points: [
+            'Took part in member development and capacity-building programs.',
+            'Helped plan and run internal activities and supported coordination between members.',
+        ],
+    },
+    {
+        period: '2024',
+        role: 'Member, Sponsorship Division',
+        org: 'IT Specta 12',
+        place: 'Yogyakarta',
+        kind: 'Committee',
+        points: [
+            'Supported sourcing and managing sponsorship partnerships with external parties.',
+            'Communicated and coordinated with prospective partners to meet the event’s needs.',
+        ],
+    },
+    {
+        period: '2023 – 2024',
+        role: 'Member, Strategic Studies (Kastrad)',
+        org: 'KMTI UMY',
+        place: 'Yogyakarta',
+        kind: 'Organization',
+        points: [
+            'Took part in studies and discussions on strategic student issues.',
+            'Helped develop ideas as material for discussion and organizational evaluation.',
+        ],
+    },
+    {
+        period: '2023',
+        role: 'Head Coordinator, Event Division',
+        org: 'Mataf — IT Department Orientation, UMY',
+        place: 'Yogyakarta',
+        kind: 'Committee',
+        highlight: true,
+        points: [
+            'Led the event division in designing the concept, rundown, and activities of the orientation for new students.',
+            'Assigned tasks within the division and monitored preparation so every session ran on time.',
+            'Coordinated with other divisions, department staff, and speakers to keep the event on plan.',
+        ],
+    },
+    {
+        period: '2023',
+        role: 'Member, Event Division',
+        org: 'IT Specta 11',
+        place: 'Yogyakarta',
+        kind: 'Committee',
+        points: [
+            'Took part in planning and running the event’s activities.',
+            'Coordinated with the committee to keep the event on its rundown.',
+        ],
+    },
+];
+
+const tabs = [
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'organization', label: 'Organization' },
+];
+
 const simadangCover = await getImage({ src: simadangHome, width: 960, format: 'webp' });
 const simadangShots = [
     { label: 'Beranda', img: await getImage({ src: simadangHome, width: 1440, format: 'webp' }) },
@@ -45,65 +167,85 @@ const lmsTech = [
 ---
 <section class="py-32 px-margin-mobile md:px-margin-desktop bg-background" id="the-drive">
     <div class="max-w-container-max mx-auto">
-        <div class="flex flex-col md:flex-row justify-between items-end gap-12 mb-24">
+        <div class="flex flex-col lg:flex-row justify-between lg:items-end gap-12 mb-20">
             <div class="reveal-up">
-                <h2 class="font-display text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-white">THE DRIVE</h2>
+                <h2 class="font-display text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-white">EXPERIENCE</h2>
                 <p class="text-on-surface-variant max-w-md font-light">
-                    Consistency is everything. Whether it's researching how users behave or engineering the systems they rely on, I bring the same rigor.
+                    Internships, projects, and campus organizations &mdash; from researching how users behave to engineering the systems they rely on.
                 </p>
             </div>
-            
-            <!-- High-end Switcher -->
-            <div class="relative bg-white/5 p-1 rounded-full flex items-center w-full max-w-[400px] border border-white/10" id="mode-switcher">
-                <div class="absolute h-[calc(100%-8px)] w-[calc(50%-4px)] bg-white rounded-full transition-transform duration-500" style="transition-timing-function: cubic-bezier(0.85, 0, 0.15, 1);" id="switcher-pill"></div>
-                <button class="relative flex-1 py-4 font-label-caps text-[11px] font-bold tracking-widest text-black switcher-btn z-10" id="btn-on" type="button" aria-pressed="true">EXPERIENCE</button>
-                <button class="relative flex-1 py-4 font-label-caps text-[11px] font-bold tracking-widest text-white/50 switcher-btn z-10" id="btn-off" type="button" aria-pressed="false">PROJECT</button>
+
+            <!-- Tab switcher -->
+            <div class="relative bg-white/5 p-1 rounded-full flex items-center w-full max-w-[520px] border border-white/10" id="mode-switcher" role="tablist" aria-label="Experience categories">
+                <div class="absolute left-1 h-[calc(100%-8px)] w-[calc((100%-8px)/3)] bg-white rounded-full transition-transform duration-500" style="transition-timing-function: cubic-bezier(0.85, 0, 0.15, 1);" id="switcher-pill"></div>
+                {tabs.map((tab, i) => (
+                    <button
+                        type="button"
+                        role="tab"
+                        id={`tab-${tab.id}`}
+                        aria-controls={`view-${tab.id}`}
+                        aria-selected={i === 0 ? 'true' : 'false'}
+                        data-tab={tab.id}
+                        class:list={['switcher-btn relative flex-1 py-4 font-label-caps text-[10px] sm:text-[11px] font-bold tracking-widest uppercase z-10 transition-colors', i === 0 ? 'text-black' : 'text-white/50 hover:text-white']}>
+                        {tab.label}
+                    </button>
+                ))}
             </div>
         </div>
-        
+
         <!-- Content Container -->
         <div class="relative min-h-[600px]">
-            <div class="view-section transition-all duration-500 w-full" id="content-on">
+            <!-- Experience view -->
+            <div class="view-section w-full" id="view-experience" role="tabpanel" aria-labelledby="tab-experience">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-8 glass-card p-12 rounded-lg flex flex-col justify-between min-h-[600px] relative overflow-hidden group">
-                        <div class="absolute top-0 right-0 p-12 opacity-5 group-hover:opacity-10 transition-opacity">
-                            <span class="material-symbols-outlined text-[200px] text-white">work</span>
-                        </div>
-                        <div class="relative z-10">
-                            <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-4">Experience</span>
-                            <h3 class="font-display text-4xl md:text-6xl font-bold tracking-tighter mb-8 text-white">DDI &mdash; DIREKTORAT DIGITAL DAN INFORMASI</h3>
-                            <p class="text-on-surface-variant text-xl leading-relaxed max-w-2xl font-light">
-                                Internship focused on usability testing and user research for university websites &mdash; using Think Aloud
-                                and comparative usability evaluation to analyze information-seeking behavior and interface performance
-                                across four university portals (UMY, UGM, UII, Telkom).
-                            </p>
-                        </div>
-                        <div class="pt-12 border-t border-white/5 flex gap-8 relative z-10">
-                            <div><div class="font-label-caps text-[10px] uppercase opacity-30 mb-2 text-white">Role</div><div class="text-sm text-white">Usability Researcher</div></div>
-                            <div><div class="font-label-caps text-[10px] uppercase opacity-30 mb-2 text-white">Type</div><div class="text-sm text-white">Internship</div></div>
-                            <div><div class="font-label-caps text-[10px] uppercase opacity-30 mb-2 text-white">Period</div><div class="text-sm text-white">Oct – Dec 2025</div></div>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-4 flex flex-col gap-6">
-                        <div class="flex-1 glass-card p-10 rounded-lg">
-                            <span class="material-symbols-outlined text-4xl mb-6 text-white">fact_check</span>
-                            <h4 class="font-display text-2xl font-bold mb-4 text-white">Usability Research</h4>
-                            <p class="text-on-surface-variant text-sm font-light leading-relaxed">
-                                Think Aloud analysis and comparative usability testing conducted across four university web portals during the DDI internship.
-                            </p>
-                        </div>
-                        <div class="flex-1 glass-card p-10 rounded-lg">
+                    <ol class="lg:col-span-8 flex flex-col gap-6">
+                        {experiences.map((item) => (
+                            <li class="glass-card rounded-lg p-8 md:p-10">
+                                <div class="flex flex-wrap items-center gap-3 mb-5">
+                                    <span class="px-3 py-1 rounded-full bg-[#d2ff00] text-black font-label-caps text-[10px] font-bold tracking-widest uppercase">{item.period}</span>
+                                    <span class="px-3 py-1 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase text-white/60">{item.kind}</span>
+                                </div>
+                                <h3 class="font-display text-2xl md:text-3xl font-bold tracking-tight text-white">{item.role}</h3>
+                                <p class="text-white/60 text-sm mt-2">{item.org} &middot; {item.place}</p>
+                                <ul class="mt-6 space-y-3">
+                                    {item.points.map((point) => (
+                                        <li class="flex gap-3 text-on-surface-variant text-sm md:text-base font-light leading-relaxed">
+                                            <span class="mt-2.5 h-px w-3 shrink-0 bg-[#d2ff00]" aria-hidden="true"></span>
+                                            <span>{point}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                {item.project && (
+                                    <button type="button" class="project-detail-btn mt-8 inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-[#d2ff00] hover:opacity-70 transition-opacity cursor-pointer" data-project={item.project}>VIEW PROJECT <span class="material-symbols-outlined text-sm">arrow_outward</span></button>
+                                )}
+                            </li>
+                        ))}
+                    </ol>
+
+                    <aside class="lg:col-span-4 flex flex-col gap-6">
+                        <div class="glass-card p-10 rounded-lg">
+                            <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-6">Education</span>
                             <div class="font-display text-5xl font-black mb-4 text-white">S1</div>
-                            <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-2">Teknologi Informasi</h4>
-                            <p class="text-on-surface-variant text-sm font-light leading-relaxed">
-                                Universitas Muhammadiyah Yogyakarta.
-                            </p>
+                            <h4 class="font-display text-xl font-bold text-white">Teknologi Informasi</h4>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mt-2">Universitas Muhammadiyah Yogyakarta</p>
+                            <p class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mt-6">2022 – 2026</p>
                         </div>
-                    </div>
+                        <div class="glass-card p-10 rounded-lg">
+                            <span class="material-symbols-outlined text-4xl mb-6 text-white">fact_check</span>
+                            <h4 class="font-display text-2xl font-bold mb-6 text-white">Usability Research at DDI</h4>
+                            <dl class="grid grid-cols-3 gap-4">
+                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2">Respondents</dt><dd class="font-display text-3xl font-black text-white">15</dd></div>
+                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2">Websites</dt><dd class="font-display text-3xl font-black text-white">4</dd></div>
+                                <div><dt class="font-label-caps text-[9px] tracking-widest uppercase text-white/40 mb-2">Scenarios</dt><dd class="font-display text-3xl font-black text-white">7</dd></div>
+                            </dl>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mt-6">Think Aloud and comparative usability testing measured with Task Success Rate and Task Efficiency.</p>
+                        </div>
+                    </aside>
                 </div>
             </div>
-            
-            <div class="view-section view-hidden transition-all duration-500 w-full" id="content-off" style="display: none; opacity: 0; transform: scale(0.98) translateY(10px); filter: blur(10px);">
+
+            <!-- Projects view -->
+            <div class="view-section w-full" id="view-projects" role="tabpanel" aria-labelledby="tab-projects" style="display: none;">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Project 1: SIMADANG -->
                     <div class="glass-card rounded-lg overflow-hidden flex flex-col group">
@@ -112,7 +254,7 @@ const lmsTech = [
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/60 via-transparent to-transparent pointer-events-none"></div>
                         </div>
                         <div class="p-10 flex flex-col flex-1">
-                            <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">System Developer &bull; UI/UX &bull; Usability Researcher</span>
+                            <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">System Analyst &amp; Web Developer &bull; Thesis Project</span>
                             <h3 class="font-display text-3xl font-bold mb-4 text-white">SIMADANG</h3>
                             <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6">Web-based information system supporting dugong conservation &mdash; sighting reports, GPS location tagging, distribution mapping, report verification, and centralized data management.</p>
                             <div class="flex flex-wrap gap-2 mb-8">
@@ -136,7 +278,7 @@ const lmsTech = [
                             <span class="material-symbols-outlined text-[120px] text-white/10 group-hover:text-white/20 group-hover:scale-110 transition-all duration-500">school</span>
                         </div>
                         <div class="p-10 flex flex-col flex-1">
-                            <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">System Developer</span>
+                            <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">Web Developer &bull; Capstone Project</span>
                             <h3 class="font-display text-3xl font-bold mb-4 text-white">LMS SMP N 2 Merapi Barat</h3>
                             <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6">Learning Management System supporting digital learning and education activity management.</p>
                             <div class="flex flex-wrap gap-2 mb-8">
@@ -153,6 +295,31 @@ const lmsTech = [
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Organization view -->
+            <div class="view-section w-full" id="view-organization" role="tabpanel" aria-labelledby="tab-organization" style="display: none;">
+                <ol class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {organizations.map((item) => (
+                        <li class:list={['glass-card rounded-lg p-8 md:p-10', item.highlight && 'border-[#d2ff00]/40!']}>
+                            <div class="flex flex-wrap items-center gap-3 mb-5">
+                                <span class="px-3 py-1 rounded-full bg-white text-black font-label-caps text-[10px] font-bold tracking-widest uppercase">{item.period}</span>
+                                <span class="px-3 py-1 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase text-white/60">{item.kind}</span>
+                                {item.highlight && <span class="px-3 py-1 rounded-full bg-[#d2ff00] text-black font-label-caps text-[10px] font-bold tracking-widest uppercase">Leadership</span>}
+                            </div>
+                            <h3 class="font-display text-xl md:text-2xl font-bold tracking-tight text-white">{item.role}</h3>
+                            <p class="text-white/60 text-sm mt-2">{item.org} &middot; {item.place}</p>
+                            <ul class="mt-6 space-y-3">
+                                {item.points.map((point) => (
+                                    <li class="flex gap-3 text-on-surface-variant text-sm font-light leading-relaxed">
+                                        <span class="mt-2.5 h-px w-3 shrink-0 bg-white/40" aria-hidden="true"></span>
+                                        <span>{point}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </li>
+                    ))}
+                </ol>
             </div>
         </div>
     </div>
@@ -177,7 +344,7 @@ const lmsTech = [
         <div class="p-12 md:p-16">
             <!-- SIMADANG detail -->
             <div class="project-detail" data-project="simadang">
-                <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">System Developer &bull; UI/UX &bull; Usability Researcher</span>
+                <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">System Analyst &amp; Web Developer &bull; Thesis Project</span>
                 <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-white uppercase mb-6">SIMADANG</h2>
                 <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl mb-8">
                     Web-based information system supporting dugong conservation &mdash; sighting reports, GPS location tagging,
@@ -231,7 +398,7 @@ const lmsTech = [
 
             <!-- LMS detail -->
             <div class="project-detail hidden" data-project="lms">
-                <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">System Developer</span>
+                <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">Web Developer &bull; Capstone Project</span>
                 <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-white uppercase mb-6">LMS SMP N 2 Merapi Barat</h2>
                 <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl mb-12">
                     Learning Management System supporting digital learning and education activity management.
@@ -283,44 +450,42 @@ const lmsTech = [
 <script>
     import { gsap } from "gsap";
 
-    const btnOn = document.getElementById('btn-on');
-    const btnOff = document.getElementById('btn-off');
     const pill = document.getElementById('switcher-pill');
-    const contentOn = document.getElementById('content-on');
-    const contentOff = document.getElementById('content-off');
+    const tabButtons = [...document.querySelectorAll<HTMLButtonElement>('#mode-switcher .switcher-btn')];
+    let activeTab = tabButtons[0]?.dataset.tab ?? 'experience';
+    let switching = false;
 
-    const switchView = (mode: 'on' | 'off') => {
-        if (!pill || !btnOn || !btnOff || !contentOn || !contentOff) return;
+    const switchView = (tab: string) => {
+        if (tab === activeTab || switching) return;
+        const current = document.getElementById(`view-${activeTab}`);
+        const next = document.getElementById(`view-${tab}`);
+        if (!current || !next || !pill) return;
 
-        if (mode === 'on') {
-            pill.style.transform = 'translateX(0)';
-            btnOn.setAttribute('aria-pressed', 'true');
-            btnOff.setAttribute('aria-pressed', 'false');
-            btnOn.classList.replace('text-white/50', 'text-black');
-            btnOff.classList.replace('text-black', 'text-white/50');
-            
-            gsap.to(contentOff, { opacity: 0, scale: 0.98, filter: 'blur(10px)', duration: 0.3, onComplete: () => {
-                contentOff.style.display = 'none';
-                contentOn.style.display = 'block';
-                gsap.fromTo(contentOn, { opacity: 0, scale: 0.98, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3 });
-            }});
-        } else {
-            pill.style.transform = 'translateX(100%)';
-            btnOn.setAttribute('aria-pressed', 'false');
-            btnOff.setAttribute('aria-pressed', 'true');
-            btnOff.classList.replace('text-white/50', 'text-black');
-            btnOn.classList.replace('text-black', 'text-white/50');
-            
-            gsap.to(contentOn, { opacity: 0, scale: 0.98, filter: 'blur(10px)', duration: 0.3, onComplete: () => {
-                contentOn.style.display = 'none';
-                contentOff.style.display = 'block';
-                gsap.fromTo(contentOff, { opacity: 0, scale: 0.98, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3 });
-            }});
-        }
+        const index = tabButtons.findIndex((b) => b.dataset.tab === tab);
+        pill.style.transform = `translateX(${index * 100}%)`;
+        tabButtons.forEach((b) => {
+            const active = b.dataset.tab === tab;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('text-black', active);
+            b.classList.toggle('text-white/50', !active);
+            b.classList.toggle('hover:text-white', !active);
+        });
+
+        switching = true;
+        activeTab = tab;
+        gsap.to(current, { opacity: 0, scale: 0.98, filter: 'blur(10px)', duration: 0.3, onComplete: () => {
+            current.style.display = 'none';
+            next.style.display = 'block';
+            gsap.fromTo(next, { opacity: 0, scale: 0.98, filter: 'blur(10px)' }, {
+                opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3,
+                onComplete: () => { switching = false; },
+            });
+        }});
     };
 
-    btnOn?.addEventListener('click', () => switchView('on'));
-    btnOff?.addEventListener('click', () => switchView('off'));
+    tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => btn.dataset.tab && switchView(btn.dataset.tab));
+    });
 
     // Project detail modal
     const projectModal = document.getElementById('project-modal');

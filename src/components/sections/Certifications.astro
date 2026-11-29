@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import bnspFront from '../../assets/certificates/bnsp-csa.jpg';
 import bnspUnits from '../../assets/certificates/bnsp-csa-units.jpg';
 import magangDdi from '../../assets/certificates/magang-ddi-umy.png';
+import itsSoftwareDev from '../../assets/certificates/its-software-development.webp';
 
 type Cert = {
     id: string;
@@ -16,7 +17,42 @@ type Cert = {
     cardImage: { src: string };
     cardPosition: string;
     pages: { src: string; label: string }[];
+    skills: string[];
+    verify?: { label: string; url: string };
 };
+
+const bnspSkills = [
+    'Software Development Methodology',
+    'Software Requirement Analysis',
+    'Requirements Elicitation',
+    'Requirements Negotiation',
+    'Requirement Documentation',
+    'Software Requirements Specification (SRS)',
+    'Requirements Review & Validation',
+    'User Acceptance Testing (UAT)',
+    'Software Structure Design',
+    'User Interface (UI) Design',
+    'User Experience (UX) Design',
+];
+
+const credlySkills = [
+    'Core Programming',
+    'Databases',
+    'Desktop Applications',
+    'General Software Development',
+    'Object-oriented Programming',
+    'Web Applications',
+    'Data Structures',
+    'Problem Solving',
+    'Software Design Basics',
+    'Debugging Fundamentals',
+    'Development Methodology',
+];
+
+const skillGroups = [
+    { source: 'BNSP', title: 'Certified System Analyst', note: 'Unit kompetensi tersertifikasi', skills: bnspSkills, accent: true },
+    { source: 'Certiport', title: 'IT Specialist — Software Development', note: 'Sertifikasi Certiport · badge terverifikasi di Credly', skills: credlySkills, accent: false },
+];
 
 // Scanned certificates carry paper grain that compresses poorly, so use a lower webp quality.
 const toCard = (src: ImageMetadata) => getImage({ src, width: 960, format: 'webp', quality: 65 });
@@ -42,12 +78,31 @@ const certs: Cert[] = [
             { src: (await toFull(bnspFront)).src, label: 'Sertifikat' },
             { src: (await toFull(bnspUnits)).src, label: 'Unit Kompetensi' },
         ],
+        skills: bnspSkills,
+    },
+    {
+        id: 'its',
+        title: 'IT Specialist — Software Development',
+        cardTitle: 'IT Specialist',
+        subtitle: 'Certiport · Software Development',
+        issuer: 'Certiport · Pearson',
+        date: '18 Juni 2026',
+        desc: 'Information Technology Specialist (ITS) di bidang Software Development dari Certiport (Pearson VUE), sertifikasi internasional yang memvalidasi pemahaman core programming, object-oriented programming, struktur data, database, serta pengembangan aplikasi desktop dan web.',
+        meta: [
+            { label: 'Kode verifikasi', value: 'PrSK-uS74' },
+            { label: 'Masa berlaku', value: '5 tahun' },
+        ],
+        cardImage: await getImage({ src: itsSoftwareDev, width: 960, format: 'webp', quality: 80 }),
+        cardPosition: 'object-left-top',
+        pages: [{ src: (await getImage({ src: itsSoftwareDev, width: 1600, format: 'webp', quality: 85 })).src, label: 'Sertifikat' }],
+        skills: credlySkills,
+        verify: { label: 'Verify di Certiport', url: 'https://verify.certiport.com' },
     },
     {
         id: 'magang',
         title: 'Internship — DDI UMY',
         cardTitle: 'Magang DDI UMY',
-        subtitle: 'Usability Testing & Interface Performance',
+        subtitle: 'Usability Research',
         issuer: 'Direktorat Digital dan Informasi UMY',
         date: '13 Okt – 13 Des 2025',
         desc: 'Sertifikat magang di Direktorat Digital dan Informasi UMY dengan judul “Pengujian Usability dan Perbandingan Kinerja Antarmuka pada Empat Portal Website Universitas di Indonesia”.',
@@ -58,11 +113,12 @@ const certs: Cert[] = [
         cardImage: await toCard(magangDdi),
         cardPosition: 'object-center',
         pages: [{ src: (await toFull(magangDdi)).src, label: 'Sertifikat' }],
+        skills: ['Usability Testing', 'Think Aloud', 'Comparative Evaluation', 'User Research'],
     },
 ];
 
 const modalData = Object.fromEntries(
-    certs.map(({ id, title, subtitle, issuer, date, desc, meta, pages }) => [id, { title, subtitle, issuer, date, desc, meta, pages }]),
+    certs.map(({ id, title, subtitle, issuer, date, desc, meta, pages, skills, verify }) => [id, { title, subtitle, issuer, date, desc, meta, pages, skills, verify }]),
 );
 ---
 <section class="py-32 px-margin-mobile md:px-margin-desktop bg-background overflow-hidden" id="certifications-section">
@@ -73,7 +129,7 @@ const modalData = Object.fromEntries(
                 <h2 class="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter uppercase leading-[0.85] text-white relative z-20 break-words">CERTIFICATIONS</h2>
             </div>
             <p class="text-on-surface-variant max-w-xl font-light text-lg">
-                Professional certifications validating my competence in system analysis, requirements engineering, and usability research.
+                National and international certifications validating my competence in system analysis, software development, and usability research.
             </p>
         </div>
 
@@ -115,6 +171,38 @@ const modalData = Object.fromEntries(
                 </button>
             ))}
         </div>
+
+        <!-- Verified skill badges -->
+        <div class="mt-24" id="verified-skills">
+            <div class="flex items-center gap-4 mb-10">
+                <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40">Verified Skills</span>
+                <span class="h-px flex-1 bg-white/10"></span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {skillGroups.map((group) => (
+                    <div class="glass-card rounded-lg p-8 md:p-10">
+                        <div class="flex items-start justify-between gap-6 mb-8">
+                            <div>
+                                <h3 class="font-display text-2xl md:text-3xl font-bold tracking-tight text-white">{group.title}</h3>
+                                <p class="text-on-surface-variant text-sm font-light mt-2">{group.note}</p>
+                            </div>
+                            <span class:list={[
+                                'shrink-0 px-3 py-1.5 rounded-full font-label-caps text-[10px] font-bold tracking-widest uppercase',
+                                group.accent ? 'bg-[#d2ff00] text-black' : 'bg-white text-black',
+                            ]}>{group.source}</span>
+                        </div>
+                        <ul class="flex flex-wrap gap-2" aria-label={`Skill ${group.title}`}>
+                            {group.skills.map((skill) => (
+                                <li class="skill-tag inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[10px] tracking-wider uppercase text-white/80 hover:border-white/30 hover:text-white transition-colors">
+                                    <svg viewBox="0 0 24 24" class:list={['w-3 h-3 shrink-0', group.accent ? 'text-[#d2ff00]' : 'text-white/60']} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                                    {skill}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
     </div>
 </section>
 
@@ -142,6 +230,7 @@ const modalData = Object.fromEntries(
                     <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block" id="modal-subtitle"></span>
                     <h2 class="font-display text-3xl md:text-5xl font-black tracking-tighter text-white uppercase mb-6" id="modal-title"></h2>
                     <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl" id="modal-desc"></p>
+                    <ul class="flex flex-wrap gap-2 mt-8 max-w-2xl" id="modal-skills" aria-label="Skill"></ul>
                 </div>
                 <dl class="flex flex-col gap-3 min-w-[220px]" id="modal-meta"></dl>
             </div>
@@ -162,6 +251,8 @@ const modalData = Object.fromEntries(
         desc: string;
         meta: { label: string; value: string }[];
         pages: { src: string; label: string }[];
+        skills: string[];
+        verify?: { label: string; url: string };
     };
 
     const modal = document.getElementById('cert-modal');
@@ -215,6 +306,25 @@ const modalData = Object.fromEntries(
                 dd.textContent = value;
                 row.append(dt, dd);
                 return row;
+            }));
+            if (data.verify) {
+                const a = document.createElement('a');
+                a.href = data.verify.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'mt-3 inline-flex items-center justify-center gap-2 w-full py-4 bg-[#d2ff00] text-black font-label-caps text-[11px] font-bold tracking-widest uppercase rounded-lg hover:scale-[1.02] active:scale-95 transition-all';
+                a.textContent = data.verify.label;
+                modalMeta.append(a);
+            }
+        }
+
+        const modalSkills = document.getElementById('modal-skills');
+        if (modalSkills) {
+            modalSkills.replaceChildren(...data.skills.map((skill) => {
+                const li = document.createElement('li');
+                li.className = 'px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[10px] tracking-wider uppercase text-white/80';
+                li.textContent = skill;
+                return li;
             }));
         }
 

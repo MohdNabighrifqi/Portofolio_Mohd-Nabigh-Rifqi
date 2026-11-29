@@ -12,7 +12,7 @@ const {
 } = Astro.props;
 
 // Material Symbols is subset to the icons the site actually uses (names must stay alphabetical).
-const iconNames = ['arrow_outward', 'bug_report', 'close', 'fact_check', 'open_in_new', 'palette', 'school', 'work'].sort().join(',');
+const iconNames = ['account_tree', 'arrow_outward', 'close', 'code', 'fact_check', 'open_in_new', 'palette', 'school', 'work'].sort().join(',');
 ---
 
 <!doctype html>
@@ -79,6 +79,13 @@ const iconNames = ['arrow_outward', 'bug_report', 'close', 'fact_check', 'open_i
 	.js .reveal-up {
 		opacity: 0;
 		transform: translateY(30px);
+		transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition-delay: var(--reveal-delay, 0s);
+	}
+
+	.js .reveal-up.is-revealed {
+		opacity: 1;
+		transform: none;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -89,26 +96,22 @@ const iconNames = ['arrow_outward', 'bug_report', 'close', 'fact_check', 'open_i
 </style>
 
 <script>
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
-	gsap.registerPlugin(ScrollTrigger);
-
-	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((elem) => {
-			ScrollTrigger.create({
-				trigger: elem,
-				start: 'top 85%',
-				once: true,
-				onEnter: () => {
-					gsap.to(elem, {
-						opacity: 1,
-						y: 0,
-						duration: 0.8,
-						delay: parseFloat(elem.dataset.delay || '0'),
-						ease: 'power3.out',
-					});
-				},
+	// Reveal .reveal-up elements as they enter the viewport. IntersectionObserver keeps working
+	// when the page height changes (tab switches, lazy images), unlike precomputed scroll offsets.
+	const items = document.querySelectorAll<HTMLElement>('.reveal-up');
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (reduce || !('IntersectionObserver' in window)) {
+		items.forEach((el) => el.classList.add('is-revealed'));
+	} else {
+		const io = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting) return;
+				const el = entry.target as HTMLElement;
+				el.style.setProperty('--reveal-delay', `${parseFloat(el.dataset.delay || '0')}s`);
+				el.classList.add('is-revealed');
+				io.unobserve(el);
 			});
-		});
+		}, { rootMargin: '0px 0px -10% 0px' });
+		items.forEach((el) => io.observe(el));
 	}
 </script>
