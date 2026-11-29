@@ -185,7 +185,7 @@ const modalData = Object.fromEntries(
                     <!-- Text block (bottom-right notch) -->
                     <div class="absolute bottom-0 right-0 w-[50%] h-[25%] bg-[#121212] z-20 flex flex-col justify-center pl-6 pr-3 sm:pl-8 sm:pr-4 md:pl-10 md:pr-6 transition-colors duration-500 group-hover:bg-[#1a1a1a]" style="clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);">
                         <h3 class="font-display text-[13px] sm:text-sm md:text-lg lg:text-xl font-bold text-white uppercase tracking-tight mb-0.5 truncate"><T l={cert.cardTitle} /></h3>
-                        <p class="font-label-caps text-[8px] md:text-[9px] tracking-wider sm:tracking-widest text-[#d2ff00] uppercase mb-1.5 truncate"><T l={cert.cardSubtitle} /></p>
+                        <p class="font-label-caps text-[9px] tracking-wide sm:tracking-widest text-[#d2ff00] uppercase mb-1.5 truncate"><T l={cert.cardSubtitle} /></p>
                         <div class="font-label-caps text-[9px] md:text-[10px] text-white/50 uppercase truncate"><T l={cert.date} /></div>
                     </div>
 
@@ -247,7 +247,7 @@ const modalData = Object.fromEntries(
     <div class="modal-inner w-full max-w-5xl max-h-[90vh] overflow-y-auto glass-card rounded-2xl border-white/20 shadow-2xl scale-95 transition-transform duration-300" id="cert-modal-inner">
         <div class="relative w-full bg-[#141414] flex items-center justify-center p-4 md:p-8">
             <a id="modal-img-link" href="#" target="_blank" rel="noopener" class="block" aria-label="Open full-size certificate image">
-                <img class="max-h-[60vh] w-auto max-w-full object-contain rounded-md shadow-2xl" id="modal-img" src="" alt="" />
+                <img class="max-h-[60vh] w-auto max-w-full object-contain rounded-md shadow-2xl" id="modal-img" alt="" />
             </a>
             <button type="button" class="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md flex items-center justify-center text-white transition-all border border-white/10 group" id="close-modal-btn" aria-label="Close">
                 <span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">close</span>
