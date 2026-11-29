@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const {
+	title,
+	description = 'Portfolio Mohd Nabigh Rifqi — UI/UX, usability evaluation, and software testing.',
+} = Astro.props;
+
+// Material Symbols is subset to the icons the site actually uses (names must stay alphabetical).
+const iconNames = ['arrow_outward', 'bug_report', 'close', 'fact_check', 'open_in_new', 'palette', 'school', 'work'].sort().join(',');
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Mohd Nabigh Rifqi" />
+		<meta name="theme-color" content="#0e0e0e" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="twitter:card" content="summary" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@100;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+		<link href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=${iconNames}&display=block`} rel="stylesheet" />
+		<script is:inline>document.documentElement.classList.add('js');</script>
+	</head>
+	<body class="font-body selection:bg-white selection:text-black bg-background text-on-surface overflow-x-hidden">
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	html {
+		scroll-behavior: smooth;
+	}
+
+	.massive-type {
+		line-height: 0.8;
+		letter-spacing: -0.05em;
+	}
+
+	/* Glassmorphism treatment */
+	.glass-card {
+		background: rgba(255, 255, 255, 0.03);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		transition: border-color 0.4s ease, background 0.4s ease;
+	}
+
+	.glass-card:hover {
+		border-color: rgba(255, 255, 255, 0.2);
+		background: rgba(255, 255, 255, 0.05);
+		animation: border-shimmer 2s infinite linear;
+	}
+
+	@keyframes border-shimmer {
+		0% { border-color: rgba(255, 255, 255, 0.08); }
+		50% { border-color: rgba(255, 255, 255, 0.25); }
+		100% { border-color: rgba(255, 255, 255, 0.08); }
+	}
+
+	.marquee-container {
+		mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+	}
+
+	/* Scroll reveal: elements start hidden only when JS is running, so the page never goes blank without it. */
+	.js .reveal-up {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html { scroll-behavior: auto; }
+		.js .reveal-up { opacity: 1; transform: none; }
+		.glass-card:hover { animation: none; }
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	gsap.registerPlugin(ScrollTrigger);
+
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((elem) => {
+			ScrollTrigger.create({
+				trigger: elem,
+				start: 'top 85%',
+				once: true,
+				onEnter: () => {
+					gsap.to(elem, {
+						opacity: 1,
+						y: 0,
+						duration: 0.8,
+						delay: parseFloat(elem.dataset.delay || '0'),
+						ease: 'power3.out',
+					});
+				},
+			});
+		});
+	}
+</script>

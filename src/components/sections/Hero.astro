@@ -1,0 +1,118 @@
+---
+import { getImage } from 'astro:assets';
+import logoMr from '../../assets/logo-mr.png';
+
+const orbLogo = await getImage({ src: logoMr, width: 640, height: 640, format: 'webp' });
+---
+<section class="relative min-h-screen flex items-center overflow-hidden pt-40 pb-24 md:pt-32">
+    <div aria-hidden="true" class="absolute inset-0 pointer-events-none isolate opacity-50 contain-strict hidden lg:block">
+        <div class="w-[35rem] h-[80rem] -translate-y-[350px] absolute left-0 top-0 -rotate-45 rounded-full bg-[radial-gradient(68.54%_68.72%_at_55.02%_31.46%,hsla(0,0%,85%,.08)_0,hsla(0,0%,55%,.02)_50%,hsla(0,0%,45%,0)_80%)]"></div>
+        <div class="h-[80rem] absolute left-0 top-0 w-56 -rotate-45 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.06)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)] [translate:5%_-50%]"></div>
+    </div>
+    <div aria-hidden="true" class="absolute inset-0 -z-10 size-full [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--color-background)_75%)]"></div>
+
+    <div class="relative z-20 w-full px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-16 md:gap-20">
+        <div class="flex-1 flex flex-col items-start w-full">
+            <a
+                href="#about"
+                class="hero-in hover:bg-white/10 bg-muted group flex w-fit items-center gap-4 rounded-full border border-white/10 p-1 pl-4 transition-colors duration-300"
+                style="--d: 0s">
+                <span class="text-white font-label-caps text-[11px] tracking-widest uppercase">UI/UX &bull; Usability &bull; Software Testing</span>
+                <span class="block h-4 w-0.5 border-l border-white/10 bg-zinc-700"></span>
+                <span class="bg-background group-hover:bg-white/10 size-6 overflow-hidden rounded-full duration-500 shrink-0">
+                    <span class="flex w-12 -translate-x-1/2 duration-500 ease-in-out group-hover:translate-x-0">
+                        <span class="flex size-6"><svg class="m-auto size-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        <span class="flex size-6"><svg class="m-auto size-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </span>
+                </span>
+            </a>
+
+            <h1 class="hero-in massive-type font-display flex flex-col mt-8" style="--d: 0.1s">
+                <span class="text-[12vw] md:text-[6vw] font-black uppercase text-white">Mohd</span>
+                <span class="text-[12vw] md:text-[6vw] font-black uppercase text-white">Nabigh</span>
+                <span class="text-[12vw] md:text-[6vw] font-thin uppercase opacity-30 text-white">Rifqi</span>
+            </h1>
+
+            <p class="hero-in mt-8 max-w-xl text-lg md:text-xl font-light leading-relaxed text-on-surface-variant" style="--d: 0.2s">
+                Designing better experiences, testing what works.{' '}<span class="text-white font-medium">Information Technology student</span> focused on UI/UX, usability evaluation, and software testing — with hands-on experience in web-based system development and user research.
+            </p>
+
+            <div class="mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <a href="#the-drive" class="hero-in inline-flex h-10 items-center justify-center rounded-full px-8 bg-white text-black hover:bg-white/90 transition-colors font-label-caps text-[11px] font-bold tracking-widest whitespace-nowrap" style="--d: 0.75s">VIEW WORK</a>
+                <a href="#contact" class="hero-in inline-flex h-10 items-center justify-center rounded-full px-8 text-white hover:bg-white/10 transition-colors font-label-caps text-[11px] font-bold tracking-widest whitespace-nowrap" style="--d: 0.8s">CONTACT ME</a>
+            </div>
+        </div>
+
+        <div class="hero-in w-full max-w-[300px] md:max-w-[400px] shrink-0" style="--d: 0.3s">
+            <div class="logo-orb relative w-full aspect-square glass-card rounded-full overflow-hidden" id="logo-orb">
+                <div class="logo-orb-tilt absolute inset-0 flex items-center justify-center">
+                    <div class="logo-orb-float w-[64%] aspect-square">
+                        <img src={orbLogo.src} alt="Logo MR" width="640" height="640" fetchpriority="high" class="logo-orb-spin w-full h-full object-contain" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-in {
+        animation: hero-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation-delay: var(--d, 0s);
+    }
+
+    @keyframes hero-in {
+        from { opacity: 0; filter: blur(12px); transform: translateY(12px); }
+        to { opacity: 1; filter: blur(0); transform: none; }
+    }
+
+    .logo-orb { perspective: 900px; }
+
+    .logo-orb-tilt {
+        transform-style: preserve-3d;
+        transform: rotateX(calc(var(--tilt-y, 0) * -11deg)) rotateY(calc(var(--tilt-x, 0) * 17deg));
+        transition: transform 0.4s ease-out;
+    }
+
+    .logo-orb-float {
+        transform-style: preserve-3d;
+        animation: orb-float 7.8s ease-in-out infinite;
+    }
+
+    .logo-orb-spin {
+        animation: orb-spin 52s linear infinite;
+    }
+
+    @keyframes orb-float {
+        0%, 100% { transform: translateY(-2%); }
+        50% { transform: translateY(2%); }
+    }
+
+    @keyframes orb-spin {
+        to { transform: rotateY(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-in, .logo-orb-float, .logo-orb-spin { animation: none; }
+        .logo-orb-tilt { transition: none; }
+    }
+</style>
+
+<script>
+    // Tilt the logo toward the cursor, measured from the orb's own center.
+    const orb = document.getElementById('logo-orb');
+    const tilt = orb?.querySelector<HTMLElement>('.logo-orb-tilt');
+    if (orb && tilt && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        let frame = 0;
+        window.addEventListener('mousemove', (e) => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const r = orb.getBoundingClientRect();
+                const x = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+                const y = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+                tilt.style.setProperty('--tilt-x', String(Math.max(-1.5, Math.min(1.5, x))));
+                tilt.style.setProperty('--tilt-y', String(Math.max(-1.5, Math.min(1.5, y))));
+            });
+        }, { passive: true });
+    }
+</script>

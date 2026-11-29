@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/container-queries";
+@plugin "@tailwindcss/forms";
+
+/* This site is always dark (html.dark is set permanently in Layout.astro), so `dark:` utilities
+   must key off that class rather than the OS color-scheme media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #ffffff;
+  --color-background: #0e0e0e;
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #9ca3af;
+  --color-surface-container: rgba(255, 255, 255, 0.03);
+  --color-outline: #333333;
+
+  --spacing-margin-desktop: 64px;
+  --spacing-margin-mobile: 24px;
+  --spacing-container-max: 1440px;
+
+  --font-label-caps: "JetBrains Mono", monospace;
+  --font-display: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* shadcn/ui tokens, mapped onto the site's existing dark palette */
+  --color-foreground: #ffffff;
+  --color-primary-foreground: #0e0e0e;
+  --color-secondary: #1a1a1a;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #9ca3af;
+  --color-accent: #1f1f1f;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #333333;
+  --color-input: #333333;
+  --color-ring: #ffffff;
+}

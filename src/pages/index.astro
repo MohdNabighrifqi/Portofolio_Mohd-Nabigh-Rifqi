@@ -1,0 +1,28 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import TheDrive from '../components/sections/TheDrive.astro';
+import TechStack from '../components/sections/TechStack.astro';
+import Certifications from '../components/sections/Certifications.astro';
+import Marquee from '../components/sections/Marquee.astro';
+import { SiteHeader } from '../components/blocks/site-header';
+import logoMrRaw from '../assets/logo-mr.png';
+
+const badgeLogo = await getImage({ src: logoMrRaw, width: 72, height: 72, format: 'webp' });
+---
+
+<Layout
+	title="Mohd Nabigh Rifqi — UI/UX, Usability & Software Testing"
+	description="Portfolio Mohd Nabigh Rifqi — Information Technology student (UMY) focused on UI/UX, usability evaluation, and software testing. BNSP Certified System Analyst.">
+	<SiteHeader logoSrc={badgeLogo.src} client:load />
+	<main>
+		<Hero />
+		<TheDrive />
+		<TechStack />
+		<Certifications />
+		<Marquee />
+	</main>
+	<Footer />
+</Layout>

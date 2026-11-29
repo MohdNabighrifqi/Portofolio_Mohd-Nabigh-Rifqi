@@ -1,0 +1,280 @@
+---
+import { getImage } from 'astro:assets';
+import bnspFront from '../../assets/certificates/bnsp-csa.jpg';
+import bnspUnits from '../../assets/certificates/bnsp-csa-units.jpg';
+import magangDdi from '../../assets/certificates/magang-ddi-umy.png';
+
+type Cert = {
+    id: string;
+    title: string;
+    cardTitle: string;
+    subtitle: string;
+    issuer: string;
+    date: string;
+    desc: string;
+    meta: { label: string; value: string }[];
+    cardImage: { src: string };
+    cardPosition: string;
+    pages: { src: string; label: string }[];
+};
+
+// Scanned certificates carry paper grain that compresses poorly, so use a lower webp quality.
+const toCard = (src: ImageMetadata) => getImage({ src, width: 960, format: 'webp', quality: 65 });
+const toFull = (src: ImageMetadata) => getImage({ src, width: 1600, format: 'webp', quality: 75 });
+
+const certs: Cert[] = [
+    {
+        id: 'bnsp',
+        title: 'Certified System Analyst',
+        cardTitle: 'BNSP — CSA',
+        subtitle: 'BNSP · Analis Sistem',
+        issuer: 'BNSP · LSP Informatika',
+        date: '17 Maret 2026',
+        desc: 'Sertifikat Kompetensi BNSP di bidang Pengembangan Sistem dan Teknologi Informasi, kualifikasi Analis Sistem. Mencakup 13 unit kompetensi, mulai dari elisitasi, analisis dan spesifikasi kebutuhan perangkat lunak, user acceptance test, hingga perancangan UI dan UX.',
+        meta: [
+            { label: 'No. Sertifikat', value: '62029 2511 6 0038746 2026' },
+            { label: 'No. Registrasi', value: 'TIK.317.01038 2026' },
+            { label: 'Masa berlaku', value: '3 tahun' },
+        ],
+        cardImage: await toCard(bnspFront),
+        cardPosition: 'object-[50%_20%]',
+        pages: [
+            { src: (await toFull(bnspFront)).src, label: 'Sertifikat' },
+            { src: (await toFull(bnspUnits)).src, label: 'Unit Kompetensi' },
+        ],
+    },
+    {
+        id: 'magang',
+        title: 'Internship — DDI UMY',
+        cardTitle: 'Magang DDI UMY',
+        subtitle: 'Usability Testing & Interface Performance',
+        issuer: 'Direktorat Digital dan Informasi UMY',
+        date: '13 Okt – 13 Des 2025',
+        desc: 'Sertifikat magang di Direktorat Digital dan Informasi UMY dengan judul “Pengujian Usability dan Perbandingan Kinerja Antarmuka pada Empat Portal Website Universitas di Indonesia”.',
+        meta: [
+            { label: 'Periode', value: '13 Okt – 13 Des 2025' },
+            { label: 'Diterbitkan', value: '02 Januari 2026' },
+        ],
+        cardImage: await toCard(magangDdi),
+        cardPosition: 'object-center',
+        pages: [{ src: (await toFull(magangDdi)).src, label: 'Sertifikat' }],
+    },
+];
+
+const modalData = Object.fromEntries(
+    certs.map(({ id, title, subtitle, issuer, date, desc, meta, pages }) => [id, { title, subtitle, issuer, date, desc, meta, pages }]),
+);
+---
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-background overflow-hidden" id="certifications-section">
+    <div class="max-w-container-max mx-auto">
+        <div class="flex flex-col xl:flex-row gap-6 xl:gap-12 mb-16 xl:mb-24 xl:items-end justify-between">
+            <div class="relative shrink-0">
+                <div class="high-line-reveal absolute inset-0 bg-[#d2ff00] z-10 origin-left scale-x-0"></div>
+                <h2 class="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter uppercase leading-[0.85] text-white relative z-20 break-words">CERTIFICATIONS</h2>
+            </div>
+            <p class="text-on-surface-variant max-w-xl font-light text-lg">
+                Professional certifications validating my competence in system analysis, requirements engineering, and usability research.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            {certs.map((cert) => (
+                <button
+                    type="button"
+                    class="group relative cursor-pointer transition-all duration-500 hover:scale-[1.01] cert-card w-full aspect-[4/3] lg:aspect-[16/9] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d2ff00]"
+                    data-cert-id={cert.id}
+                    aria-label={`Lihat sertifikat ${cert.title}`}>
+
+                    <!-- Certificate preview (top & left) -->
+                    <div class="absolute inset-0 z-10 bg-[#1a1a1a]" style="clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 55% 75%, 50% 100%, 0% 100%);">
+                        <img
+                            alt={cert.title}
+                            loading="lazy"
+                            decoding="async"
+                            class={`absolute inset-0 w-full h-full object-cover ${cert.cardPosition} transition-all duration-700 opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-90 group-hover:scale-105`}
+                            src={cert.cardImage.src}
+                        />
+                    </div>
+
+                    <!-- Text block (bottom-right notch) -->
+                    <div class="absolute bottom-0 right-0 w-[50%] h-[25%] bg-[#121212] z-20 flex flex-col justify-center pl-8 pr-4 md:pl-10 md:pr-6 transition-colors duration-500 group-hover:bg-[#1a1a1a]" style="clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);">
+                        <h3 class="font-display text-sm md:text-lg lg:text-xl font-bold text-white uppercase tracking-tight mb-0.5 truncate">{cert.cardTitle}</h3>
+                        <p class="font-label-caps text-[8px] md:text-[9px] tracking-widest text-[#d2ff00] uppercase mb-1.5 truncate">{cert.subtitle}</p>
+                        <div class="font-label-caps text-[9px] md:text-[10px] text-white/50 uppercase truncate">{cert.date}</div>
+                    </div>
+
+                    <!-- Frame -->
+                    <div class="absolute inset-0 z-30 pointer-events-none">
+                        <svg class="absolute inset-0 w-full h-full text-white/20" viewBox="0 0 100 100" fill="none" preserveAspectRatio="none">
+                            <path d="M 0 0 H 100 V 75 H 55 L 50 100 H 0 Z" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+                        </svg>
+                        <svg class="absolute inset-0 w-full h-full text-[#d2ff00] opacity-0 group-hover:opacity-100 transition-opacity duration-500" viewBox="0 0 100 100" fill="none" preserveAspectRatio="none">
+                            <path d="M 0 0 H 100 V 75 H 55 L 50 100 H 0 Z" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+                        </svg>
+                    </div>
+                </button>
+            ))}
+        </div>
+    </div>
+</section>
+
+<!-- Certification Modal -->
+<div
+    class="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-6 bg-black/90 backdrop-blur-2xl hidden opacity-0 transition-opacity duration-300"
+    id="cert-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    data-certs={JSON.stringify(modalData)}>
+    <div class="modal-inner w-full max-w-5xl max-h-[90vh] overflow-y-auto glass-card rounded-2xl border-white/20 shadow-2xl scale-95 transition-transform duration-300" id="cert-modal-inner">
+        <div class="relative w-full bg-[#141414] flex items-center justify-center p-4 md:p-8">
+            <a id="modal-img-link" href="#" target="_blank" rel="noopener" class="block" aria-label="Buka gambar sertifikat ukuran penuh">
+                <img class="max-h-[60vh] w-auto max-w-full object-contain rounded-md shadow-2xl" id="modal-img" src="" alt="" />
+            </a>
+            <button type="button" class="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md flex items-center justify-center text-white transition-all border border-white/10 group" id="close-modal-btn" aria-label="Tutup">
+                <span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">close</span>
+            </button>
+        </div>
+        <div id="modal-pages" class="flex gap-2 px-8 md:px-16 pt-6"></div>
+        <div class="p-8 md:p-16 md:pt-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <div class="flex-1">
+                    <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block" id="modal-subtitle"></span>
+                    <h2 class="font-display text-3xl md:text-5xl font-black tracking-tighter text-white uppercase mb-6" id="modal-title"></h2>
+                    <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl" id="modal-desc"></p>
+                </div>
+                <dl class="flex flex-col gap-3 min-w-[220px]" id="modal-meta"></dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger);
+
+    type CertData = {
+        title: string;
+        subtitle: string;
+        issuer: string;
+        date: string;
+        desc: string;
+        meta: { label: string; value: string }[];
+        pages: { src: string; label: string }[];
+    };
+
+    const modal = document.getElementById('cert-modal');
+    const modalInner = document.getElementById('cert-modal-inner');
+    const closeBtn = document.getElementById('close-modal-btn');
+    const modalImg = document.getElementById('modal-img') as HTMLImageElement | null;
+    const modalImgLink = document.getElementById('modal-img-link') as HTMLAnchorElement | null;
+    const modalPages = document.getElementById('modal-pages');
+    const modalMeta = document.getElementById('modal-meta');
+    const certData: Record<string, CertData> = JSON.parse(modal?.dataset.certs || '{}');
+    let lastTrigger: HTMLElement | null = null;
+
+    const setText = (id: string, text: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    };
+
+    const showPage = (data: CertData, index: number) => {
+        const page = data.pages[index];
+        if (!page || !modalImg || !modalImgLink) return;
+        modalImg.src = page.src;
+        modalImg.alt = `${data.title} — ${page.label}`;
+        modalImgLink.href = page.src;
+        modalPages?.querySelectorAll('button').forEach((b, i) => {
+            b.classList.toggle('bg-white', i === index);
+            b.classList.toggle('text-black', i === index);
+            b.classList.toggle('text-white/60', i !== index);
+            b.setAttribute('aria-pressed', String(i === index));
+        });
+    };
+
+    const openModal = (id: string, trigger: HTMLElement) => {
+        const data = certData[id];
+        if (!data || !modal || !modalInner) return;
+        lastTrigger = trigger;
+
+        setText('modal-title', data.title);
+        setText('modal-subtitle', data.subtitle);
+        setText('modal-desc', data.desc);
+
+        if (modalMeta) {
+            const rows = [{ label: 'Issued by', value: data.issuer }, ...data.meta];
+            modalMeta.replaceChildren(...rows.map(({ label, value }) => {
+                const row = document.createElement('div');
+                row.className = 'flex justify-between items-baseline gap-6 border-t border-white/10 pt-3';
+                const dt = document.createElement('dt');
+                dt.className = 'font-label-caps text-[10px] text-white/40 uppercase shrink-0';
+                dt.textContent = label;
+                const dd = document.createElement('dd');
+                dd.className = 'font-label-caps text-[11px] text-white text-right';
+                dd.textContent = value;
+                row.append(dt, dd);
+                return row;
+            }));
+        }
+
+        if (modalPages) {
+            modalPages.replaceChildren(...(data.pages.length > 1 ? data.pages.map((page, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'px-4 py-2 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase transition-colors';
+                b.textContent = page.label;
+                b.addEventListener('click', () => showPage(data, i));
+                return b;
+            }) : []));
+        }
+        showPage(data, 0);
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        modalInner.scrollTop = 0;
+        setTimeout(() => {
+            modal.classList.add('opacity-100');
+            modalInner.classList.remove('scale-95');
+            modalInner.classList.add('scale-100');
+            closeBtn?.focus();
+        }, 10);
+    };
+
+    const closeModal = () => {
+        if (!modal || !modalInner || modal.classList.contains('hidden')) return;
+        modal.classList.remove('opacity-100');
+        modalInner.classList.remove('scale-100');
+        modalInner.classList.add('scale-95');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            lastTrigger?.focus();
+        }, 300);
+    };
+
+    document.querySelectorAll<HTMLElement>('.cert-card').forEach((card) => {
+        card.addEventListener('click', () => {
+            const id = card.dataset.certId;
+            if (id) openModal(id, card);
+        });
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    gsap.to('.high-line-reveal', {
+        scaleX: 1,
+        duration: 1,
+        ease: "power3.inOut",
+        scrollTrigger: {
+            trigger: "#certifications-section",
+            start: "top 75%",
+        }
+    });
+</script>

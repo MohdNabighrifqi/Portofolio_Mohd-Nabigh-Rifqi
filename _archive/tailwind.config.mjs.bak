@@ -1,0 +1,30 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+	darkMode: "class",
+	theme: {
+		extend: {
+			colors: {
+				"primary": "#ffffff",
+				"background": "#0e0e0e",
+				"on-surface": "#ffffff",
+				"on-surface-variant": "#9ca3af",
+				"surface-container": "rgba(255, 255, 255, 0.03)",
+				"outline": "#333333",
+			},
+			spacing: {
+				"margin-desktop": "64px",
+				"margin-mobile": "24px",
+				"container-max": "1440px"
+			},
+			fontFamily: {
+				"label-caps": ["JetBrains Mono", "monospace"],
+				"display": ["Sora", "sans-serif"],
+				"body": ["Inter", "sans-serif"]
+			}
+		},
+	},
+	plugins: [
+		require('@tailwindcss/container-queries'),
+	],
+}

@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import logoMr from '../../assets/logo-mr.png';
+---
+<header class="fixed top-0 w-full z-[100] px-margin-mobile md:px-margin-desktop py-8 flex justify-between items-center sticky-nav transition-all duration-300" id="main-header">
+    <div class="flex items-center gap-12">
+        <a class="flex items-center gap-3 font-display text-2xl font-black tracking-tighter text-white" href="#">
+            <span class="w-9 h-9 rounded-full overflow-hidden ring-1 ring-white/10">
+                <Image src={logoMr} alt="MR Logo" width={72} height={72} class="w-full h-full object-cover" />
+            </span>
+            NABIGH.
+        </a>
+        <nav class="hidden lg:flex items-center gap-8">
+            <a class="font-label-caps text-[11px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition-opacity text-white" href="#">Home</a>
+            <a class="font-label-caps text-[11px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition-opacity text-white" href="#on-track">On Track</a>
+            <a class="font-label-caps text-[11px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition-opacity text-white" href="#off-track">Off Track</a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-6">
+        <a class="hidden md:block font-label-caps text-[11px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 text-white" href="#">Lab</a>
+        <button class="bg-white text-black px-8 py-3 rounded-full font-label-caps text-[11px] font-bold tracking-widest hover:scale-105 active:scale-95 transition-all">
+            CONTACT
+        </button>
+    </div>
+</header>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Header scroll behavior
+    ScrollTrigger.create({
+        start: "top -50",
+        onUpdate: (self) => {
+            const header = document.getElementById('main-header');
+            if (header) {
+                if (self.isActive) {
+                    header.style.backgroundColor = 'rgba(14,14,14,0.85)';
+                    header.style.paddingTop = '1.2rem';
+                    header.style.paddingBottom = '1.2rem';
+                } else {
+                    header.style.backgroundColor = 'transparent';
+                    header.style.paddingTop = '2rem';
+                    header.style.paddingBottom = '2rem';
+                }
+            }
+        }
+    });
+</script>

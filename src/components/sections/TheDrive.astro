@@ -1,0 +1,391 @@
+---
+import {
+    siPhp,
+    siLaravel,
+    siMysql,
+    siLeaflet,
+    siChartdotjs,
+    siDocker,
+    siReact,
+    siTypescript,
+    siTailwindcss,
+    siVite,
+} from 'simple-icons';
+import { getImage } from 'astro:assets';
+import simadangHome from '../../assets/projects/simadang-home.jpg';
+import simadangPeta from '../../assets/projects/simadang-peta.jpg';
+import simadangStatistik from '../../assets/projects/simadang-statistik.jpg';
+
+const SIMADANG_URL = 'https://simadang-production.up.railway.app/';
+
+const simadangCover = await getImage({ src: simadangHome, width: 960, format: 'webp' });
+const simadangShots = [
+    { label: 'Beranda', img: await getImage({ src: simadangHome, width: 1440, format: 'webp' }) },
+    { label: 'Peta Sebaran', img: await getImage({ src: simadangPeta, width: 1440, format: 'webp' }) },
+    { label: 'Statistik', img: await getImage({ src: simadangStatistik, width: 1440, format: 'webp' }) },
+];
+
+const simadangTech = [
+    { name: 'PHP', icon: siPhp.path },
+    { name: 'Laravel', icon: siLaravel.path },
+    { name: 'MySQL', icon: siMysql.path },
+    { name: 'Leaflet.js', icon: siLeaflet.path },
+    { name: 'Chart.js', icon: siChartdotjs.path },
+    { name: 'Docker', icon: siDocker.path },
+];
+
+const lmsTech = [
+    { name: 'React', icon: siReact.path },
+    { name: 'TypeScript', icon: siTypescript.path },
+    { name: 'Laravel', icon: siLaravel.path },
+    { name: 'Tailwind CSS', icon: siTailwindcss.path },
+    { name: 'Vite', icon: siVite.path },
+    { name: 'MySQL', icon: siMysql.path },
+];
+---
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-background" id="the-drive">
+    <div class="max-w-container-max mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end gap-12 mb-24">
+            <div class="reveal-up">
+                <h2 class="font-display text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-white">THE DRIVE</h2>
+                <p class="text-on-surface-variant max-w-md font-light">
+                    Consistency is everything. Whether it's researching how users behave or engineering the systems they rely on, I bring the same rigor.
+                </p>
+            </div>
+            
+            <!-- High-end Switcher -->
+            <div class="relative bg-white/5 p-1 rounded-full flex items-center w-full max-w-[400px] border border-white/10" id="mode-switcher">
+                <div class="absolute h-[calc(100%-8px)] w-[calc(50%-4px)] bg-white rounded-full transition-transform duration-500" style="transition-timing-function: cubic-bezier(0.85, 0, 0.15, 1);" id="switcher-pill"></div>
+                <button class="relative flex-1 py-4 font-label-caps text-[11px] font-bold tracking-widest text-black switcher-btn z-10" id="btn-on" type="button" aria-pressed="true">EXPERIENCE</button>
+                <button class="relative flex-1 py-4 font-label-caps text-[11px] font-bold tracking-widest text-white/50 switcher-btn z-10" id="btn-off" type="button" aria-pressed="false">PROJECT</button>
+            </div>
+        </div>
+        
+        <!-- Content Container -->
+        <div class="relative min-h-[600px]">
+            <div class="view-section transition-all duration-500 w-full" id="content-on">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-8 glass-card p-12 rounded-lg flex flex-col justify-between min-h-[600px] relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-12 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-[200px] text-white">work</span>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="font-label-caps text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-4">Experience</span>
+                            <h3 class="font-display text-4xl md:text-6xl font-bold tracking-tighter mb-8 text-white">DDI &mdash; DIREKTORAT DIGITAL DAN INFORMASI</h3>
+                            <p class="text-on-surface-variant text-xl leading-relaxed max-w-2xl font-light">
+                                Internship focused on usability testing and user research for university websites &mdash; using Think Aloud
+                                and comparative usability evaluation to analyze information-seeking behavior and interface performance
+                                across four university portals (UMY, UGM, UII, Telkom).
+                            </p>
+                        </div>
+                        <div class="pt-12 border-t border-white/5 flex gap-8 relative z-10">
+                            <div><div class="font-label-caps text-[10px] uppercase opacity-30 mb-2 text-white">Role</div><div class="text-sm text-white">Usability Researcher</div></div>
+                            <div><div class="font-label-caps text-[10px] uppercase opacity-30 mb-2 text-white">Type</div><div class="text-sm text-white">Internship</div></div>
+                            <div><div class="font-label-caps text-[10px] uppercase opacity-30 mb-2 text-white">Period</div><div class="text-sm text-white">Oct – Dec 2025</div></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col gap-6">
+                        <div class="flex-1 glass-card p-10 rounded-lg">
+                            <span class="material-symbols-outlined text-4xl mb-6 text-white">fact_check</span>
+                            <h4 class="font-display text-2xl font-bold mb-4 text-white">Usability Research</h4>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed">
+                                Think Aloud analysis and comparative usability testing conducted across four university web portals during the DDI internship.
+                            </p>
+                        </div>
+                        <div class="flex-1 glass-card p-10 rounded-lg">
+                            <div class="font-display text-5xl font-black mb-4 text-white">S1</div>
+                            <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-2">Teknologi Informasi</h4>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed">
+                                Universitas Muhammadiyah Yogyakarta.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-section view-hidden transition-all duration-500 w-full" id="content-off" style="display: none; opacity: 0; transform: scale(0.98) translateY(10px); filter: blur(10px);">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Project 1: SIMADANG -->
+                    <div class="glass-card rounded-lg overflow-hidden flex flex-col group">
+                        <div class="relative aspect-video overflow-hidden bg-[#141414] border-b border-white/5">
+                            <img src={simadangCover.src} alt="Halaman beranda SIMADANG" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/60 via-transparent to-transparent pointer-events-none"></div>
+                        </div>
+                        <div class="p-10 flex flex-col flex-1">
+                            <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">System Developer &bull; UI/UX &bull; Usability Researcher</span>
+                            <h3 class="font-display text-3xl font-bold mb-4 text-white">SIMADANG</h3>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6">Web-based information system supporting dugong conservation &mdash; sighting reports, GPS location tagging, distribution mapping, report verification, and centralized data management.</p>
+                            <div class="flex flex-wrap gap-2 mb-8">
+                                {simadangTech.map((t) => (
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[9px] tracking-widest uppercase text-white/70">
+                                        <svg viewBox="0 0 24 24" class="w-3 h-3 fill-white/70 shrink-0"><path d={t.icon}></path></svg>
+                                        {t.name}
+                                    </span>
+                                ))}
+                            </div>
+                            <div class="mt-auto pt-6 border-t border-white/5 flex items-center gap-8">
+                                <button type="button" class="project-detail-btn inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-[#d2ff00] hover:opacity-70 transition-opacity cursor-pointer" data-project="simadang">DETAIL <span class="material-symbols-outlined text-sm">arrow_outward</span></button>
+                                <a href={SIMADANG_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-white/60 hover:text-white transition-colors">LIVE SITE <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: LMS SMP N 2 Merapi Barat -->
+                    <div class="glass-card rounded-lg overflow-hidden flex flex-col group">
+                        <div class="relative aspect-video overflow-hidden bg-gradient-to-br from-white/[0.06] to-transparent flex items-center justify-center border-b border-white/5">
+                            <span class="material-symbols-outlined text-[120px] text-white/10 group-hover:text-white/20 group-hover:scale-110 transition-all duration-500">school</span>
+                        </div>
+                        <div class="p-10 flex flex-col flex-1">
+                            <span class="font-label-caps text-[10px] tracking-[0.3em] uppercase text-white/40 block mb-3">System Developer</span>
+                            <h3 class="font-display text-3xl font-bold mb-4 text-white">LMS SMP N 2 Merapi Barat</h3>
+                            <p class="text-on-surface-variant text-sm font-light leading-relaxed mb-6">Learning Management System supporting digital learning and education activity management.</p>
+                            <div class="flex flex-wrap gap-2 mb-8">
+                                {lmsTech.map((t) => (
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/10 rounded-full font-label-caps text-[9px] tracking-widest uppercase text-white/70">
+                                        <svg viewBox="0 0 24 24" class="w-3 h-3 fill-white/70 shrink-0"><path d={t.icon}></path></svg>
+                                        {t.name}
+                                    </span>
+                                ))}
+                            </div>
+                            <div class="mt-auto pt-6 border-t border-white/5">
+                                <button type="button" class="project-detail-btn inline-flex items-center gap-1 font-label-caps text-[11px] font-bold tracking-widest text-[#d2ff00] hover:opacity-70 transition-opacity cursor-pointer" data-project="lms">DETAIL <span class="material-symbols-outlined text-sm">arrow_outward</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Detail Modal -->
+<div class="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/90 backdrop-blur-2xl hidden opacity-0 transition-opacity duration-300" id="project-modal" role="dialog" aria-modal="true" aria-label="Detail proyek">
+    <div class="modal-inner w-full max-w-4xl max-h-[85vh] overflow-y-auto glass-card rounded-2xl border-white/20 shadow-2xl scale-95 transition-transform duration-300" id="project-modal-inner">
+        <div class="relative w-full aspect-video shrink-0">
+            <div class="project-detail-image absolute inset-0 bg-[#141414] border-b border-white/5" data-project="simadang">
+                <img id="simadang-shot" src={simadangShots[0].img.src} alt={`SIMADANG — ${simadangShots[0].label}`} class="w-full h-full object-cover object-top" />
+            </div>
+            <div class="project-detail-image hidden absolute inset-0 bg-gradient-to-br from-white/[0.06] to-transparent flex items-center justify-center border-b border-white/5" data-project="lms">
+                <span class="material-symbols-outlined text-[160px] text-white/10">school</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e0e] via-transparent to-transparent"></div>
+            <button class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all border border-white/10 group" id="close-project-modal" type="button" aria-label="Tutup">
+                <span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">close</span>
+            </button>
+        </div>
+
+        <div class="p-12 md:p-16">
+            <!-- SIMADANG detail -->
+            <div class="project-detail" data-project="simadang">
+                <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">System Developer &bull; UI/UX &bull; Usability Researcher</span>
+                <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-white uppercase mb-6">SIMADANG</h2>
+                <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl mb-8">
+                    Web-based information system supporting dugong conservation &mdash; sighting reports, GPS location tagging,
+                    distribution mapping, report verification, and centralized data management.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 mb-12">
+                    {simadangShots.map((shot, i) => (
+                        <button type="button" class:list={['simadang-shot-btn px-4 py-2 rounded-full border border-white/10 font-label-caps text-[10px] tracking-widest uppercase transition-colors', i === 0 ? 'bg-white text-black' : 'text-white/60 hover:text-white']} data-src={shot.img.src} data-label={shot.label} aria-pressed={i === 0 ? 'true' : 'false'}>{shot.label}</button>
+                    ))}
+                    <a href={SIMADANG_URL} target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#d2ff00] text-black font-label-caps text-[11px] font-bold tracking-widest hover:scale-[1.02] active:scale-95 transition-all">VISIT LIVE SITE <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-white/10">
+                    <div>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Backend</h4>
+                        <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
+                            <li>PHP 8.2, Laravel 11 (11.51.0)</li>
+                            <li>Database: MySQL / MariaDB</li>
+                            <li>barryvdh/laravel-dompdf &mdash; PDF report export</li>
+                            <li>phpoffice/phpspreadsheet &mdash; Excel export</li>
+                            <li>resend/resend-php &mdash; transactional email (production)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Frontend</h4>
+                        <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
+                            <li>Blade (server-rendered templates) + vanilla JavaScript</li>
+                            <li>Hand-written CSS with custom properties (no Tailwind in production)</li>
+                            <li>Leaflet.js 1.9.4 &mdash; interactive dugong distribution map</li>
+                            <li>Chart.js 4.4.0 &mdash; trend &amp; statistics charts</li>
+                            <li>Font Awesome 6.5.0 &mdash; icons</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Infrastructure &amp; Deployment</h4>
+                        <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
+                            <li>Docker (php:8.2-cli base image)</li>
+                            <li>Render &mdash; application hosting</li>
+                            <li>Clever Cloud &mdash; external MySQL for production</li>
+                            <li>Git &amp; GitHub for version control</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Other</h4>
+                        <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
+                            <li>Composer &amp; NPM package managers</li>
+                            <li>Laravel Tinker, Pint, Pail for dev tooling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LMS detail -->
+            <div class="project-detail hidden" data-project="lms">
+                <span class="font-label-caps text-[10px] tracking-[0.5em] text-[#d2ff00] uppercase mb-4 block">System Developer</span>
+                <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-white uppercase mb-6">LMS SMP N 2 Merapi Barat</h2>
+                <p class="text-on-surface-variant text-lg font-light leading-relaxed max-w-2xl mb-12">
+                    Learning Management System supporting digital learning and education activity management.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-white/10">
+                    <div>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Backend</h4>
+                        <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
+                            <li>PHP 8.3 + Laravel 12</li>
+                            <li>Inertia.js Laravel adapter &mdash; bridges Laravel and React without a separate REST API</li>
+                            <li>Laravel Breeze &mdash; authentication scaffolding</li>
+                            <li>Laravel Sanctum &mdash; API/token auth</li>
+                            <li>Ziggy &mdash; exposes Laravel routes to JS</li>
+                            <li>Maatwebsite/Excel &amp; PhpWord &mdash; Excel &amp; Word import/export</li>
+                            <li>Smalot/PdfParser &mdash; PDF parsing</li>
+                            <li>MySQL database</li>
+                            <li>Groq API (Llama 3.1 8B, fallback Llama 3.3 70B) &mdash; AI/LLM integration</li>
+                            <li>Pest PHP for testing</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Frontend</h4>
+                        <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
+                            <li>React 18 with TypeScript</li>
+                            <li>Inertia.js React adapter &mdash; SPA experience without a separate API</li>
+                            <li>Vite 7 build tool</li>
+                            <li>Tailwind CSS 3 + shadcn/ui</li>
+                            <li>Radix UI primitives &amp; Material UI</li>
+                            <li>GSAP &amp; Motion (Framer Motion) for animation</li>
+                            <li>Recharts for charts, React Hook Form for forms</li>
+                            <li>Swiper &amp; react-slick for carousels</li>
+                            <li>Sonner (toasts), Lucide React (icons)</li>
+                            <li>Vitest + Testing Library</li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-2">
+                        <h4 class="font-label-caps text-[10px] tracking-widest uppercase text-white/40 mb-4">Infrastructure</h4>
+                        <ul class="text-on-surface-variant text-sm font-light leading-relaxed space-y-2">
+                            <li>Docker multi-stage build (Node for frontend build, PHP-CLI for backend/Composer)</li>
+                            <li>Queue, cache, session, and broadcast all run on the database driver</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    import { gsap } from "gsap";
+
+    const btnOn = document.getElementById('btn-on');
+    const btnOff = document.getElementById('btn-off');
+    const pill = document.getElementById('switcher-pill');
+    const contentOn = document.getElementById('content-on');
+    const contentOff = document.getElementById('content-off');
+
+    const switchView = (mode: 'on' | 'off') => {
+        if (!pill || !btnOn || !btnOff || !contentOn || !contentOff) return;
+
+        if (mode === 'on') {
+            pill.style.transform = 'translateX(0)';
+            btnOn.setAttribute('aria-pressed', 'true');
+            btnOff.setAttribute('aria-pressed', 'false');
+            btnOn.classList.replace('text-white/50', 'text-black');
+            btnOff.classList.replace('text-black', 'text-white/50');
+            
+            gsap.to(contentOff, { opacity: 0, scale: 0.98, filter: 'blur(10px)', duration: 0.3, onComplete: () => {
+                contentOff.style.display = 'none';
+                contentOn.style.display = 'block';
+                gsap.fromTo(contentOn, { opacity: 0, scale: 0.98, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3 });
+            }});
+        } else {
+            pill.style.transform = 'translateX(100%)';
+            btnOn.setAttribute('aria-pressed', 'false');
+            btnOff.setAttribute('aria-pressed', 'true');
+            btnOff.classList.replace('text-white/50', 'text-black');
+            btnOn.classList.replace('text-black', 'text-white/50');
+            
+            gsap.to(contentOn, { opacity: 0, scale: 0.98, filter: 'blur(10px)', duration: 0.3, onComplete: () => {
+                contentOn.style.display = 'none';
+                contentOff.style.display = 'block';
+                gsap.fromTo(contentOff, { opacity: 0, scale: 0.98, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3 });
+            }});
+        }
+    };
+
+    btnOn?.addEventListener('click', () => switchView('on'));
+    btnOff?.addEventListener('click', () => switchView('off'));
+
+    // Project detail modal
+    const projectModal = document.getElementById('project-modal');
+    const projectModalInner = document.getElementById('project-modal-inner');
+    const closeProjectModalBtn = document.getElementById('close-project-modal');
+    const projectDetails = document.querySelectorAll('.project-detail, .project-detail-image');
+
+    const openProjectModal = (project: string) => {
+        if (!projectModal || !projectModalInner) return;
+
+        projectDetails.forEach((el) => {
+            el.classList.toggle('hidden', el.getAttribute('data-project') !== project);
+        });
+
+        projectModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        projectModalInner.scrollTop = 0;
+        setTimeout(() => {
+            projectModal.classList.add('opacity-100');
+            projectModalInner.classList.remove('scale-95');
+            projectModalInner.classList.add('scale-100');
+        }, 10);
+    };
+
+    const closeProjectModal = () => {
+        if (!projectModal || !projectModalInner) return;
+        projectModal.classList.remove('opacity-100');
+        projectModalInner.classList.remove('scale-100');
+        projectModalInner.classList.add('scale-95');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+            projectModal.classList.add('hidden');
+        }, 300);
+    };
+
+    document.querySelectorAll('.project-detail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const project = btn.getAttribute('data-project');
+            if (project) openProjectModal(project);
+        });
+    });
+
+    // SIMADANG screenshot switcher inside the modal
+    const simadangShot = document.getElementById('simadang-shot') as HTMLImageElement | null;
+    const shotButtons = document.querySelectorAll<HTMLButtonElement>('.simadang-shot-btn');
+    shotButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            if (!simadangShot || !btn.dataset.src) return;
+            simadangShot.src = btn.dataset.src;
+            simadangShot.alt = `SIMADANG — ${btn.dataset.label}`;
+            shotButtons.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('bg-white', active);
+                b.classList.toggle('text-black', active);
+                b.classList.toggle('text-white/60', !active);
+                b.setAttribute('aria-pressed', String(active));
+            });
+        });
+    });
+
+    closeProjectModalBtn?.addEventListener('click', closeProjectModal);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectModal && !projectModal.classList.contains('hidden')) closeProjectModal();
+    });
+    projectModal?.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+    });
+</script>

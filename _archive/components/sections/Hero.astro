@@ -1,0 +1,277 @@
+---
+import logoMr from '../../assets/logo-mr.png';
+---
+<section class="relative min-h-screen flex items-center overflow-hidden pt-40 pb-24 md:pt-32">
+    <!-- Shader Background -->
+    <canvas id="shader-canvas"></canvas>
+
+    <div class="absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-background/80"></div>
+
+    <div class="relative z-20 w-full px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-16 md:gap-20">
+        <div class="flex-1 flex flex-col items-start w-full">
+            <div class="font-label-caps text-[10px] tracking-[0.5em] uppercase mb-8 reveal-up text-white/60">S1 Teknologi Informasi • 2024 Portfolio</div>
+            <div class="massive-type font-display flex flex-col">
+                <span class="text-[12vw] md:text-[6vw] font-black uppercase vertical-drive-reveal text-white" style="transition-delay: 0.1s;">MOHD</span>
+                <span class="text-[12vw] md:text-[6vw] font-black uppercase vertical-drive-reveal text-white" style="transition-delay: 0.2s;">NABIGH</span>
+                <span class="text-[12vw] md:text-[6vw] font-thin uppercase vertical-drive-reveal opacity-30 text-white" style="transition-delay: 0.3s;">RIFQI</span>
+            </div>
+            <div class="mt-12 flex flex-col gap-8 items-start w-full reveal-up" style="transition-delay: 0.6s;">
+                <p class="max-w-xl text-lg md:text-xl font-light leading-relaxed text-on-surface-variant">
+                    Redefining limits, fighting for wins, bringing it all in all ways.
+                    <span class="text-white font-medium">Software Engineer</span> based in Yogyakarta, engineered for cinematic precision and technical excellence.
+                </p>
+                <div class="flex gap-4 items-center">
+                    <div class="w-12 h-px bg-white/20"></div>
+                    <span class="font-label-caps text-[10px] tracking-widest uppercase opacity-40 text-white">Scroll to explore</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Engineering Core -->
+        <div class="relative w-full max-w-[300px] md:max-w-[400px] aspect-square shrink-0 glass-card rounded-full overflow-hidden reveal-up" style="transition-delay: 0.3s;">
+            <div id="three-container" class="absolute inset-0" data-logo-src={logoMr.src}></div>
+        </div>
+    </div>
+
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
+        <div class="w-px h-16 bg-gradient-to-t from-white to-transparent"></div>
+        <span class="font-label-caps text-[9px] tracking-widest opacity-30 text-white">TAP TO LOCK</span>
+    </div>
+</section>
+
+<style>
+    .vertical-drive-reveal {
+        clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
+        transform: perspective(1000px) rotateX(10deg) translateY(20px);
+        opacity: 0;
+    }
+    .reveal-up {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    
+    #shader-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    #three-container {
+        pointer-events: none;
+    }
+</style>
+
+<script>
+    import { gsap } from "gsap";
+    import * as THREE from 'three';
+
+    // GSAP Reveal Animations
+    gsap.to('.vertical-drive-reveal', {
+        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+        transform: 'perspective(1000px) rotateX(0deg) translateY(0)',
+        opacity: 1,
+        duration: 1.2,
+        stagger: 0.1,
+        ease: "power3.out",
+        delay: 0.2
+    });
+
+    gsap.to('.reveal-up', {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power3.out",
+        delay: 0.5
+    });
+
+    // --- ANIMATION 25: Shader Background Implementation ---
+    const canvas = document.getElementById('shader-canvas') as HTMLCanvasElement;
+    if (canvas) {
+        const gl = canvas.getContext('webgl');
+        if (gl) {
+            const vertexShaderSource = `
+                attribute vec2 position;
+                varying vec2 v_texCoord;
+                void main() {
+                    v_texCoord = position * 0.5 + 0.5;
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fragmentShaderSource = `
+                precision highp float;
+                uniform float u_time;
+                uniform vec2 u_resolution;
+                uniform vec2 u_mouse;
+                varying vec2 v_texCoord;
+
+                vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+                float snoise(vec2 v){
+                const vec4 C = vec4(0.211324865405187, 0.366025403784439,
+                        -0.577350269189626, 0.024390243902439);
+                vec2 i  = floor(v + dot(v, C.yy) );
+                vec2 x0 = v -   i + dot(i, C.xx);
+                vec2 i1;
+                i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                vec4 x12 = x0.xyxy + C.xxzz;
+                x12.xy -= i1;
+                i = mod(i, 289.0);
+                vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
+                + i.x + vec3(0.0, i1.x, 1.0 ));
+                vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy),
+                    dot(x12.zw,x12.zw)), 0.0);
+                m = m*m ;
+                m = m*m ;
+                vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                vec3 h = abs(x) - 0.5;
+                vec3 ox = floor(x + 0.5);
+                vec3 a0 = x - ox;
+                m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                vec3 g;
+                g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                return 130.0 * dot(m, g);
+                }
+
+                void main() {
+                    vec2 uv = v_texCoord;
+                    vec2 mouse = u_mouse / u_resolution;
+                    float n = snoise(uv * 3.0 + u_time * 0.1);
+                    float n2 = snoise(uv * 6.0 - u_time * 0.05);
+                    float grain = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453);
+                    float color = mix(0.02, 0.06, n * 0.5 + 0.5);
+                    color += n2 * 0.01;
+                    color += grain * 0.015;
+                    float dist = distance(uv, mouse);
+                    float spot = smoothstep(0.4, 0.0, dist) * 0.03;
+                    color += spot;
+                    gl_FragColor = vec4(vec3(color), 1.0);
+                }
+            `;
+
+            function createShader(gl: WebGLRenderingContext, type: number, source: string) {
+                const shader = gl.createShader(type);
+                if (!shader) return null;
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            }
+
+            const program = gl.createProgram();
+            if (program) {
+                const vertShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+                const fragShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+                if (vertShader && fragShader) {
+                    gl.attachShader(program, vertShader);
+                    gl.attachShader(program, fragShader);
+                    gl.linkProgram(program);
+                    gl.useProgram(program);
+
+                    const positionBuffer = gl.createBuffer();
+                    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+                    const positionLocation = gl.getAttribLocation(program, 'position');
+                    gl.enableVertexAttribArray(positionLocation);
+                    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+                    const uTime = gl.getUniformLocation(program, 'u_time');
+                    const uRes = gl.getUniformLocation(program, 'u_resolution');
+                    const uMouse = gl.getUniformLocation(program, 'u_mouse');
+
+                    let mouseX = 0, mouseY = 0;
+                    window.addEventListener('mousemove', (e) => {
+                        mouseX = e.clientX;
+                        mouseY = window.innerHeight - e.clientY;
+                    });
+
+                    function renderShader(time: number) {
+                        if (!gl) return;
+                        canvas.width = window.innerWidth;
+                        canvas.height = window.innerHeight;
+                        gl.viewport(0, 0, canvas.width, canvas.height);
+                        gl.uniform1f(uTime, time * 0.001);
+                        gl.uniform2f(uRes, canvas.width, canvas.height);
+                        gl.uniform2f(uMouse, mouseX, mouseY);
+                        gl.drawArrays(gl.TRIANGLES, 0, 6);
+                        requestAnimationFrame(renderShader);
+                    }
+                    requestAnimationFrame(renderShader);
+                }
+            }
+        }
+    }
+
+    // --- ANIMATION 26: 3D Engineering Core Implementation ---
+    const initThree = () => {
+        const container = document.getElementById('three-container');
+        if (!container) return;
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || window.innerHeight;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Logo Texture Loading & Plane Creation
+        const textureLoader = new THREE.TextureLoader();
+        const logoSrc = container.dataset.logoSrc || '';
+        const logoTexture = textureLoader.load(logoSrc);
+        logoTexture.colorSpace = THREE.SRGBColorSpace;
+
+        // Logo is a square 1:1 image. Unlit material keeps the source colors true (no lighting wash-out).
+        const planeGeom = new THREE.PlaneGeometry(3.2, 3.2);
+        const planeMat = new THREE.MeshBasicMaterial({
+            map: logoTexture,
+            transparent: true,
+            side: THREE.DoubleSide
+        });
+
+        const corePhoto = new THREE.Mesh(planeGeom, planeMat);
+        group.add(corePhoto);
+
+        camera.position.z = 6;
+
+        // Mouse tilt is measured relative to the logo badge's own center, not the page.
+        let mX = 0, mY = 0;
+        window.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            mX = rect.width ? (e.clientX - cx) / (rect.width / 2) : 0;
+            mY = rect.height ? (e.clientY - cy) / (rect.height / 2) : 0;
+        });
+
+        let autoRotation = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            autoRotation += 0.002;
+            group.position.y = Math.sin(Date.now() * 0.0008) * 0.1;
+            group.rotation.y = autoRotation + mX * 0.3;
+            group.rotation.x = mY * 0.2;
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            const w = container.clientWidth || window.innerWidth;
+            const h = container.clientHeight || window.innerHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        });
+
+        animate();
+    };
+    
+    initThree();
+</script>
