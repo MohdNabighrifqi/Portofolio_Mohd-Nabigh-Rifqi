@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import LangSwitch from '../components/LangSwitch.astro';
+import { getImage } from 'astro:assets';
+import logoMr from '../assets/logo-mr.png';
 
 interface Props {
 	title: string;
@@ -9,8 +11,12 @@ interface Props {
 
 const {
 	title,
-	description = 'Portfolio of Mohd Nabigh Rifqi: UI/UX, usability evaluation, and software testing.',
+	description = 'Portfolio of Mohd Nabigh Rifqi: system analysis, UI/UX, usability evaluation, and software testing.',
 } = Astro.props;
+
+// Favicon and home-screen icon from the MR logo.
+const favicon = await getImage({ src: logoMr, width: 64, height: 64, format: 'png' });
+const appleIcon = await getImage({ src: logoMr, width: 180, height: 180, format: 'png' });
 
 // Material Symbols is subset to the icons the site actually uses (names must stay alphabetical).
 const iconNames = ['account_tree', 'arrow_outward', 'close', 'code', 'fact_check', 'open_in_new', 'palette', 'school', 'work'].sort().join(',');
@@ -29,7 +35,8 @@ const iconNames = ['account_tree', 'arrow_outward', 'close', 'code', 'fact_check
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta name="twitter:card" content="summary" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="64x64" href={favicon.src} />
+		<link rel="apple-touch-icon" href={appleIcon.src} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@100;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />

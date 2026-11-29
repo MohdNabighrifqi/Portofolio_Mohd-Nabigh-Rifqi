@@ -1,46 +1,42 @@
-# Astro Starter Kit: Basics
+# Mohd Nabigh Rifqi — Portfolio
+
+Personal portfolio of **Mohd Nabigh Rifqi**, Information Technology graduate (Universitas Muhammadiyah Yogyakarta), BNSP Certified System Analyst, and Certiport IT Specialist in Software Development.
+
+The site covers experience (internship, thesis, and capstone projects), campus organizations, skills, and certifications, in **English and Bahasa Indonesia** (switch in the bottom-right corner).
+
+## Tech
+
+- [Astro](https://astro.build) (static output) with React for the header
+- Tailwind CSS v4
+- GSAP for small UI transitions
+- [`serve`](https://www.npmjs.com/package/serve) for production hosting
+
+## Run locally
+
+Requires Node.js 22.12 or newer.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev      # dev server at http://localhost:4321
+npm run build    # production build into dist/
+npm start        # serve dist/ on $PORT (default 3000)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Deploy
 
-## 🚀 Project Structure
+Deployed on [Railway](https://railway.com) from this repository: Railway runs `npm run build`, then `npm start`. Every push to `main` triggers a new deploy.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+  components/
+    sections/      Hero, Experience (TheDrive), About (TechStack), Certifications, Marquee
+    layout/        Footer
+    blocks/        Site header (React)
+    LangSwitch.astro, T.astro   EN/ID switch and bilingual text helper
+  i18n.ts          Language types and helpers
+  layouts/         Page layout, meta tags, global styles
+  assets/          Photo, certificates, project screenshots
+public/            CV (PDF)
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
